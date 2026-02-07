@@ -1,0 +1,69 @@
+# Chat UI Redesign Plan
+
+## Current Rating: 5/10
+| Issue | Impact |
+|-------|--------|
+| MazoButton centered in input area | Confusing hierarchy |
+| "Tap to speak" text takes vertical space | Wastes screen real estate |
+| Two modes (voice/text) with toggle | Extra cognitive load |
+| Mini Mazo floating above input | Cluttered appearance |
+| Large input box | Not like clean ChatGPT/Gemini style |
+
+---
+
+## Target: Gemini/ChatGPT Style
+- **Compact input bar** at bottom
+- **Mic button inline** with input (not centered above)
+- **All space for messages** (no avatar in chat area)
+- **Works well with keyboard** open/closed
+
+---
+
+## Proposed Changes
+
+### 1. Remove Centered MazoButton from Input Area
+- Delete the "voice mode" with centered large button
+- Keep mic as **inline button** inside/beside input
+
+### 2. Simplify Input Component
+```
+┌─────────────────────────────────┐
+│  [placeholder text...]   🎤  ⬆️ │
+└─────────────────────────────────┘
+```
+- Single row: input + mic + send
+- Mic triggers voice, send triggers text
+- No mode toggle needed
+
+### 3. Keep Mazo Reactions
+- Show small Mazo face in **header** (not input)
+- Or show during **loading/thinking** as overlay
+- Reactions visible without blocking input
+
+### 4. Compact Input Styling
+- Smaller padding (like Gemini)
+- Subtle border/background
+- Keyboard-friendly height
+
+---
+
+## Files to Modify
+
+### `app/(tabs)/chat/index.tsx`
+- Remove inputMode state and toggle
+- Remove centered MazoButton layout (lines 926-946)
+- Simplify text input layout (lines 948-968)
+- Add mic button inline with ChatInput
+
+### [components/ChatInput.tsx](file:///d:/rork-calmcoach/rork-calmcoach/components/ChatInput.tsx)
+- Add optional mic button prop
+- Compact styling
+- Better keyboard handling
+
+---
+
+## Expected Result: 8.5/10
+- Clean, familiar chat interface
+- All Mazo features preserved
+- More space for messages
+- Works perfectly with keyboard

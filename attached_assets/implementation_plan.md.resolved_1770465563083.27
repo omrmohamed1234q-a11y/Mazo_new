@@ -1,0 +1,85 @@
+# World-Class Chat UI - 10/10 Design
+
+## Current Issues
+1. **Mazo overlaps message bubble** - inputArea contains Mazo causing visual conflict
+2. **Layout breaks** when content grows
+3. **Missing premium polish** - not competitive with ChatGPT/Gemini/Claude
+
+---
+
+## Premium Design Vision
+
+### Inspiration Sources
+- **ChatGPT**: Clean message separation, subtle animations
+- **Gemini**: Gradient accents, smooth transitions
+- **Claude**: Warm typography, readable spacing
+- **Arc Browser**: Premium glass effects, micro-animations
+
+---
+
+## Implementation Plan
+
+### Phase 1: Fix Layout Issues
+1. Move Mazo **outside** inputArea to proper position
+2. Fix KeyboardAvoidingView behavior
+3. Ensure proper z-indexing
+
+### Phase 2: Premium Message Bubbles
+1. **User messages**: Dark, rounded, right-aligned with subtle shadow
+2. **AI messages**: Clean white/transparent left-aligned, no harsh borders
+3. **Smooth appear animation** for new messages
+4. **Better typography**: Larger, more readable
+
+### Phase 3: Premium Input Area
+1. **Floating glass effect** input bar
+2. **Mazo positioned elegantly** - small, tappable, with pulse
+3. **Gradient send button** when active
+4. **Subtle glow** on focus
+
+### Phase 4: Polish & Micro-interactions
+1. **Typing indicator** with elegant dots
+2. **Smooth scroll behavior**
+3. **Header refinements**
+4. **Status indicators** with subtle animations
+
+---
+
+## Target Layout (Fixed)
+
+```
+┌──────────────────────────────────┐
+│  🕐   Coach Name  •  🔄         │ ← Header
+├──────────────────────────────────┤
+│                                  │
+│  ┌────────────────────────┐     │
+│  │  AI Message...         │     │ ← Left aligned
+│  └────────────────────────┘     │
+│                                  │
+│         ┌────────────────────┐  │
+│         │  User Message      │  │ ← Right aligned
+│         └────────────────────┘  │
+│                                  │
+│            ┌──────┐              │
+│            │ 😊   │              │ ← Mazo (OUTSIDE inputArea)
+│            └──────┘              │
+├──────────────────────────────────┤
+│  ┌────────────────────────────┐ │
+│  │  What's on your mind? ⬆️  │ │ ← Input (separate)
+│  └────────────────────────────┘ │
+└──────────────────────────────────┘
+```
+
+---
+
+## Files to Modify
+- `app/(tabs)/chat/index.tsx` - Layout fix + premium styling
+- [components/MessageBubble.tsx](file:///d:/rork-calmcoach/rork-calmcoach/components/MessageBubble.tsx) - Premium message design
+- [components/ChatInput.tsx](file:///d:/rork-calmcoach/rork-calmcoach/components/ChatInput.tsx) - Glass effect input
+
+---
+
+## Expected Result: **10/10**
+- Fixes overlap issue ✅
+- Premium, world-class aesthetics ✅
+- Smooth animations ✅
+- Better than ChatGPT/Gemini/Claude ✅

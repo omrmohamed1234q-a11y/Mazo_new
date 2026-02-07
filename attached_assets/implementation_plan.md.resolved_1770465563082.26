@@ -1,0 +1,85 @@
+# Mazo Placement Study
+
+## Current Issue
+- Mazo face is missing from the chat
+- Mic button was added but user prefers Mazo
+- Need to find optimal placement for Mazo
+
+---
+
+## Placement Options Analyzed
+
+### Option A: In Header (beside coach name)
+```
+┌─────────────────────────────────┐
+│ 🕐  [CoachName] 😊  •  🔄     │
+└─────────────────────────────────┘
+```
+**Pros:**
+- Always visible
+- Non-intrusive
+- Shows state at a glance
+
+**Cons:**
+- Too small to tap for voice
+- May feel disconnected from conversation
+- Header gets crowded
+
+**Rating: 6/10**
+
+---
+
+### Option B: Floating Mini Above Input ⭐ RECOMMENDED
+```
+        [😊] ← Small Mazo (tappable)
+┌─────────────────────────────────┐
+│  What's on your mind?       ⬆️ │
+└─────────────────────────────────┘
+```
+**Pros:**
+- ✅ Mazo stays connected to input
+- ✅ Easy to tap for voice
+- ✅ Shows reactions (happy, thinking)
+- ✅ Doesn't block messages
+- ✅ Clean, minimal footprint
+
+**Cons:**
+- Takes small vertical space
+
+**Rating: 9/10** ⭐
+
+---
+
+### Option C: Inline with Input
+```
+┌─────────────────────────────────┐
+│ [😊]  What's on your mind?  ⬆️ │
+└─────────────────────────────────┘
+```
+**Pros:**
+- Very compact
+- Single row
+
+**Cons:**
+- Mazo too small
+- Hard to see reactions
+- Cramped feeling
+
+**Rating: 5/10**
+
+---
+
+## Recommendation: Option B
+
+**Floating Mini Mazo above input** provides the best balance:
+1. Mazo is visible and reactive
+2. Easy to tap for voice input
+3. Doesn't clutter the header
+4. Separates from messages clearly
+5. Keeps the clean compact input
+
+### Implementation:
+1. Remove mic button from ChatInput
+2. Add small MazoButton (40-50px) centered above input
+3. Connect voice handlers to MazoButton
+4. Remove voice overlay modal

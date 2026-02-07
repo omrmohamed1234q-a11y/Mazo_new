@@ -1,0 +1,98 @@
+# 🏆 Competition-Winning Community Feature
+
+## Goal
+Create a **dedicated Community tab** that lets users discover, preview, and import AI coaches with a seamless experience Simon will love.
+
+---
+
+## Key Features
+
+### 1. Dedicated Community Tab
+- New visible tab in bottom navigation with `Users` icon
+- Full-screen community browsing experience
+- Search bar + category filters
+- Newest / Popular / Featured sorting
+
+### 2. Coach Preview Modal
+- Tap any coach → Opens detail modal
+- Shows: Name, Description, Author, Download count
+- **"Try Conversation"** preview (show sample prompts)
+- **"Import Coach"** button
+
+### 3. Real Import Flow
+When user taps "Import Coach":
+1. Fetch full coach data (`systemPrompt` included)
+2. Add to user's `customCoaches` via `addCustomCoach`
+3. Increment download count in Supabase (atomic)
+4. Navigate to chat with new coach selected
+
+### 4. Download Tracking
+- Start at 0 for new coaches
+- Only increment on actual imports (not views)
+- Display real count on coach cards
+
+---
+
+## Proposed Changes
+
+### [NEW] `app/(tabs)/community/`
+
+#### [NEW] [index.tsx](file:///d:/rork-calmcoach/rork-calmcoach/app/(tabs)/community/index.tsx)
+Full community browse screen with:
+- Header with search
+- Filter tabs (Newest/Popular)
+- Coach grid/list view
+- Tap to open detail modal
+
+#### [NEW] [_layout.tsx](file:///d:/rork-calmcoach/rork-calmcoach/app/(tabs)/community/_layout.tsx)
+Stack layout for community screens
+
+---
+
+### [MODIFY] `app/(tabs)/_layout.tsx`
+Add Community tab to navigation:
+```diff
++ <Tabs.Screen
++   name="community"
++   options={{
++     title: 'Community',
++     tabBarIcon: ({ color, size }) => <Users size={size} color={color} />,
++   }}
++ />
+```
+
+---
+
+### [MODIFY] [services/community.ts](file:///d:/rork-calmcoach/rork-calmcoach/services/community.ts)
+- Fix [seedDefaults](file:///d:/rork-calmcoach/rork-calmcoach/services/community.ts#199-218) to use `downloads: 0` (not random)
+- Ensure [fetchCoachDetails](file:///d:/rork-calmcoach/rork-calmcoach/services/community.ts#114-143) returns complete data
+- Atomic increment already prepared
+
+---
+
+### [MODIFY] `app/(tabs)/coaches/index.tsx`
+- Remove Community Discovery section (moved to own tab)
+- Keep only "Your Coaches" + "Built-in Coaches"
+
+---
+
+## User Flow
+
+```mermaid
+flowchart LR
+    A[Community Tab] --> B[Browse Coaches]
+    B --> C[Tap Coach Card]
+    C --> D[Coach Detail Modal]
+    D --> E{Import?}
+    E -->|Yes| F[Add to My Coaches]
+    F --> G[Start Chatting]
+    E -->|No| B
+```
+
+---
+
+## Success Criteria
+- [ ] Community has its own visible tab
+- [ ] Coach cards show real download counts (starting at 0)
+- [ ] Imported coaches work correctly (name + personality match)
+- [ ] Beautiful UI that wows Simon

@@ -1,0 +1,168 @@
+# Simon QA Gap Analysis & Implementation Plan
+
+**Target**: Align Mazo with Simon @BetterCreating's QA insights for Shipyard Contest
+**Deadline**: February 12th
+
+---
+
+## 🔬 Deep Analysis: Mazo vs. Simon's Criteria
+
+### 1. The "Who Am I" Page — Contextual Identity
+**Simon's Vision**: An AI that understands the user's values, beliefs, and current projects.
+
+| Requirement | Current Status | Gap |
+|:---|:---|:---|
+| Store user values & beliefs | ⚠️ Partial (`memory.preferences`) | Need explicit "Core Values" section |
+| Track current projects | ⚠️ Partial (`memory.goals`) | No "Active Project" first-class entity |
+| Surface in coaching | ✅ Done ([buildContextBlock](file:///d:/rork-calmcoach/rork-calmcoach/services/ai.ts#98-158)) | Works, but not prominently |
+
+**Gap Score**: 6/10 — Structure exists, but needs explicit "Who Am I" UI for Simon's audience.
+
+---
+
+### 2. Specialist Modes — Focused Coaching
+**Simon's Vision**: Specific modes to help think through decisions or work through complex problems.
+
+| Requirement | Current Status | Gap |
+|:---|:---|:---|
+| Multiple coach personas | ✅ Done (6 built-in coaches) | Excellent |
+| Mode switching | ✅ Done (coach selection) | Works well |
+| "Strategist, Cheerleader, Critic" | ✅ Partial | Have Clarifier, Motivator, Sage |
+
+**Gap Score**: 8/10 — Strong alignment. May benefit from explicit "Strategy Session" mode.
+
+---
+
+### 3. Structured Process (NOT Free-Form Chat)
+**Simon's Vision**: A structured questioning process that gathers context before giving advice.
+
+| Requirement | Current Status | Gap |
+|:---|:---|:---|
+| Question-first approach | ⚠️ Partial (prompts encourage questions) | No enforced structure |
+| Multi-step coaching flow | ❌ Missing | Chat is open-ended |
+| Context gathering phase | ⚠️ Partial (onboarding) | Not repeated per-session |
+
+**Gap Score**: 5/10 — **CRITICAL GAP**. Need a "Session Flow" with explicit phases.
+
+---
+
+### 4. Action-Focused Output ("The Exit")
+**Simon's Vision**: The AI should lead to a decision or action, then tell the user to stop chatting.
+
+| Requirement | Current Status | Gap |
+|:---|:---|:---|
+| Action extraction | ⚠️ Partial (onboarding extracts next_step) | Not in main chat |
+| "Put the phone down" moment | ❌ Missing | **Major gap** |
+| Session-end signal | ❌ Missing | No "You're done" indicator |
+| Consumption vs. Creation guard | ❌ Missing | No time/message limits |
+
+**Gap Score**: 3/10 — **CRITICAL GAP**. This is Simon's #1 concern.
+
+---
+
+### 5. Design Philosophy: "Intentional Tech"
+**Simon's Vision**: Minimalist, clean design that helps focus, not adds management overhead.
+
+| Requirement | Current Status | Gap |
+|:---|:---|:---|
+| Clean, minimal UI | ✅ Done | Strong after Phase 5 |
+| High-visibility layouts | ✅ Done | Good typography/spacing |
+| Avoids clutter | ✅ Done | Minimalist approach |
+
+**Gap Score**: 9/10 — Excellent alignment.
+
+---
+
+### 6. Immediate Value Delivery ("The Click")
+**Simon's Vision**: First moment in the app must provide value immediately.
+
+| Requirement | Current Status | Gap |
+|:---|:---|:---|
+| Clear value promise | ✅ Done (onboarding) | Good messaging |
+| Immediate utility | ⚠️ Partial | First chat could be more guided |
+| Trust-building flow | ✅ Done | Memory/personalization works |
+
+**Gap Score**: 7/10 — Solid, but first chat session could be more structured.
+
+---
+
+## 📊 Overall Gap Summary
+
+| Criterion | Weight | Score | Weighted |
+|:---|:---|:---|:---|
+| Who Am I Context | 15% | 6/10 | 0.9 |
+| Specialist Modes | 15% | 8/10 | 1.2 |
+| **Structured Process** | 25% | 5/10 | 1.25 |
+| **Action-Focused Exit** | 25% | 3/10 | 0.75 |
+| Intentional Design | 10% | 9/10 | 0.9 |
+| Immediate Value | 10% | 7/10 | 0.7 |
+| **TOTAL** | | | **5.7 / 10** |
+
+> [!CAUTION]
+> Current Simon-alignment score is **5.7/10**. Critical gaps in "Structured Process" and "Action-Focused Exit" risk rejection for lacking intentionality.
+
+---
+
+## 🚀 Phase 6: Simon Alignment Fixes
+
+### 6.1 Implement "Session Flow" (Structured Process)
+Transform chat from free-form to a guided coaching session:
+1. **Opening Phase**: AI asks 2-3 context-gathering questions.
+2. **Exploration Phase**: Structured dialogue with ONE question at a time.
+3. **Action Phase**: AI synthesizes and proposes a clear next step.
+4. **Exit Phase**: AI delivers a "session complete" card.
+
+**File**: `app/(tabs)/chat/index.tsx`, [services/ai.ts](file:///d:/rork-calmcoach/rork-calmcoach/services/ai.ts)
+
+---
+
+### 6.2 Implement "The Exit" (Action Guard)
+Add a mechanism to prevent endless consumption:
+1. **Action Card**: After synthesis, display a clear "Your Action" card.
+2. **Exit Prompt**: AI says "You have your clarity. Now go do it."
+3. **Session Summary**: Show what was discussed and the action agreed upon.
+4. **Optional Timer**: Gentle reminder after 10 minutes of chatting.
+
+**File**: `components/SessionSummary.tsx` [NEW], `components/MessageBubble.tsx`
+
+---
+
+### 6.3 Implement "Who Am I" Page
+Create a dedicated first-class identity section:
+1. **Core Values**: User can define 3-5 core values (e.g., "Family First", "Deep Work").
+2. **Active Projects**: Track 1-3 current key projects with status.
+3. **About Me**: A short "Who Am I" summary the AI references.
+
+**File**: `app/(tabs)/memory/whoami.tsx` [NEW], `types/index.ts`
+
+---
+
+### 6.4 Add "Strategy Session" Mode
+A new specialist mode for decision-making:
+1. Uses Simon's language: "one-way door vs two-way door", "80/20".
+2. Forces structured questioning before advice.
+3. Concludes with a clear recommendation.
+
+**File**: [constants/coaches.ts](file:///d:/rork-calmcoach/rork-calmcoach/constants/coaches.ts)
+
+---
+
+## ✅ Proposed Task Checklist (Phase 6)
+
+```markdown
+## Phase 6: Simon QA Alignment
+- [ ] 6.1 Implement "Session Flow" structure (Opening → Explore → Action → Exit)
+- [ ] 6.2 Implement "The Exit" (Action Card + Session Summary)
+- [ ] 6.3 Create "Who Am I" page in Memory tab
+- [ ] 6.4 Add "Strategy Session" specialist coach mode
+- [ ] 6.5 Add "Consumption Guard" (optional timer/message limit)
+```
+
+---
+
+## User Review Required
+
+> [!IMPORTANT]
+> The most significant gaps are in **Structured Coaching** and **Action-Focused Exit**. These directly address Simon's #1 concern: "How do we ensure the tool itself doesn't become the distraction?"
+>
+> Do you want me to proceed with Phase 6 implementation?

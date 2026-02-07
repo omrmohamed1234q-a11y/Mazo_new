@@ -1,0 +1,40 @@
+# World-Class Refinement (Simon @BetterCreating Brief)
+
+Elevating Mazo to a contest-winning MVP by focusing on Simon's pillars: Minimalist Design, Productivity focus, and System-based coaching.
+
+## Proposed Changes
+
+### [Component] Visual Progress Journeys
+Add a "Growth Timeline" to the System screen to provide a chronological visualization of the user's evolution.
+
+#### [NEW] [GrowthTimeline.tsx](file:///d:/rork-calmcoach/rork-calmcoach/components/GrowthTimeline.tsx)
+- Vertical timeline component with glassmorphism styling.
+- Displays milestones (goals set/completed, major insights, streak achievements).
+- Uses [Animated](file:///d:/rork-calmcoach/rork-calmcoach/app/%28tabs%29/settings/index.tsx#54-203) for smooth entry of timeline points.
+
+#### [MODIFY] [system/index.tsx](file:///d:/rork-calmcoach/rork-calmcoach/app/(tabs)/system/index.tsx)
+- Integrate `GrowthTimeline` below the [LifeAtlas](file:///d:/rork-calmcoach/rork-calmcoach/components/LifeAtlas.tsx#27-330).
+- Enhance the `MazoCore` animation to react to user's daily energy/progress.
+
+### [Component] Coach Management
+Refine the experience of browsing and creating coaches to match Simon's "no complex setup" requirement.
+
+#### [MODIFY] [coaches/index.tsx](file:///d:/rork-calmcoach/rork-calmcoach/app/(tabs)/coaches/index.tsx)
+- Update UI to a more minimalist, card-based layout.
+- Add "Share" functionality (mocked for MVP) to emphasize the "sharing coaches" requirement.
+
+## Verification Plan
+
+### Manual Verification
+1.  Navigate to the **System** tab and verify the new **Growth Timeline** renders with animation.
+2.  Open the **Coach** directory and check the refined minimalist aesthetic.
+3.  Simulate "Crisis" or "Prompt Injection" (already tested, but verify again) to ensure world-class safety.
+4.  Check the **Scroll to Bottom** button in a long chat.
+
+### Shipyard Final Rating
+- Perform a final deep analysis of the code against the 5 judging criteria:
+    - Audience Fit (30%)
+    - User Experience (25%)
+    - Monetization Potential (20%)
+    - Innovation (15%)
+    - Technical Quality (10%)

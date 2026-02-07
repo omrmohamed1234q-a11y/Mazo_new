@@ -1,0 +1,44 @@
+# Proactive Coaching Notifications
+
+## Overview
+Add AI-initiated push notifications that remind users to check in based on their goals and coaching conversations.
+
+## Proposed Changes
+
+### 1. Install expo-notifications
+```bash
+npx expo install expo-notifications
+```
+
+---
+
+### 2. Create Notification Service
+#### [NEW] [notificationService.ts](file:///d:/rork-calmcoach/rork-calmcoach/services/notificationService.ts)
+- Request permissions
+- Schedule smart notifications
+- Handle notification responses
+
+---
+
+### 3. Add Notification Settings UI
+#### [MODIFY] [settings/index.tsx](file:///d:/rork-calmcoach/rork-calmcoach/app/(tabs)/settings/index.tsx)
+- Add "Coaching Reminders" toggle
+- Time picker for daily check-in
+- Enable/disable notifications
+
+---
+
+### 4. Schedule Smart Notifications
+Notification types:
+| Type | Trigger | Example |
+|------|---------|---------|
+| Daily check-in | Scheduled time | "Time for your daily coaching session 🧠" |
+| Goal reminder | 24h no activity | "How's progress on [goal]?" |
+| Encouragement | Random | "Just checking in - how are you today?" |
+
+---
+
+## Technical Notes
+- Uses local notifications (no server needed)
+- Works on iOS/Android, limited on web
+- Respects user's notification preferences

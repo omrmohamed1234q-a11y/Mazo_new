@@ -1,0 +1,21 @@
+# Implementation Plan: Remove Redundant Intro Screen
+
+Since [mazo-intro.tsx](file:///d:/rork-calmcoach/rork-calmcoach/app/mazo-intro.tsx) has been established as the new entry point for the application, the initial landing screen within [first-launch.tsx](file:///d:/rork-calmcoach/rork-calmcoach/app/first-launch.tsx) (the `intro` state) is now redundant. I will remove this screen to streamline the onboarding process.
+
+## Proposed Changes
+
+### [first-launch.tsx](file:///d:/rork-calmcoach/rork-calmcoach/app/first-launch.tsx)
+
+#### [MODIFY]
+- **Initial State**: Change the default `screenState` from `'intro'` to `'choice'`.
+- **Enum Cleanup**: Remove `'intro'` from the [ScreenState](file:///d:/rork-calmcoach/rork-calmcoach/app/first-launch.tsx#55-56) type definition.
+- **Rendering Cleanup**: Remove the JSX block that renders the `intro` screen (the default return at the end of the component).
+- **Navigation Logic**: Ensure any logic that previously defaulted to or expected the `intro` state is updated to handle `choice` or `chat` as the primary entry states.
+
+## Verification Plan
+
+### Manual Verification
+1. **Reset App**: Confirm that after a reset, the app starts at `mazo-intro`.
+2. **Continue from Intro**: Confirm that sending a message in `mazo-intro` leads directly to the `chat` state in `first-launch`.
+3. **Skip from Intro**: Confirm that clicking "Skip" in `mazo-intro` leads directly to the "How would you like to start?" (coach choice) screen in `first-launch`.
+4. **Direct Access**: Confirm that navigating directly to `/first-launch` (without params) defaults to the coach choice screen.

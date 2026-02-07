@@ -1,0 +1,114 @@
+# AI-Driven Contextual Questions
+
+## Goal
+Transform the current "Quick Questions" popup into smart, contextual inline question chips that the AI generates based on conversation context.
+
+## Current State
+- [QuestionsMode](file:///d:/rork-calmcoach/rork-calmcoach/components/QuestionsMode.tsx#66-197) - Full-screen questionnaire (5 predefined questions)
+- Triggered after fixed message count (8+ messages)
+- Generic questions, not context-aware
+
+## Target Experience
+When user discusses a topic, AI detects context and offers **tappable quick-response options** inline:
+
+```
+User: "Help me create a morning routine"
+
+AI: "I'd love to help! A few quick things would help me personalize this:"
+
+🌅 When do you wake up?
+┌─────────────┬─────────────┬─────────────┐
+│ Before 6am  │  6-8am      │  After 8am  │
+└─────────────┴─────────────┴─────────────┘
+```
+
+## Proposed Changes
+
+### 1. Create InlineQuickAnswers Component
+#### [NEW] [InlineQuickAnswers.tsx](file:///d:/rork-calmcoach/rork-calmcoach/components/InlineQuickAnswers.tsx)
+
+Props:
+- `question: string` - The question text
+- `options: string[]` - Tappable response options
+- `onSelect: (answer: string) => void` - Callback when user taps
+- `onDismiss: () => void` - User can skip
+
+Features:
+- Horizontal scrollable chips
+- Beautiful tappable buttons
+- Auto-dismiss after selection
+- Animates in smoothly
+
+---
+
+### 2. Add Tool for AI to Suggest Questions
+#### [MODIFY] [coachTools.ts](file:///d:/rork-calmcoach/rork-calmcoach/utils/coachTools.ts)
+
+Add new tool:
+```typescript
+suggest_quick_question: {
+  description: "Suggest a contextual question with tappable options to quickly gather info from user. Use when you need specific info before giving advice.",
+  parameters: {
+    question: "The question to ask",
+    options: ["Option 1", "Option 2", "Option 3"] // 2-4 options max
+  }
+}
+```
+
+AI decides WHEN and WHAT to ask based on context.
+
+---
+
+### 3. Handle Quick Question Tool Calls
+#### [MODIFY] [chat/index.tsx](file:///d:/rork-calmcoach/rork-calmcoach/app/(tabs)/chat/index.tsx)
+
+- Detect `suggest_quick_question` tool calls
+- Store pending question in state
+- Render `InlineQuickAnswers` after AI message
+- On selection, auto-send the answer as user message
+
+---
+
+### 4. Update System Prompts
+#### [MODIFY] [coaches.ts](file:///d:/rork-calmcoach/rork-calmcoach/constants/coaches.ts)
+
+Add to coach instructions:
+```
+You have access to suggest_quick_question tool. Use it when:
+- User wants to plan something (ask time preferences)
+- User discusses goals (ask priority/timeline)  
+- User needs help deciding (offer specific options)
+
+Keep questions focused. Max 4 options. Make options concise.
+```
+
+---
+
+## Example Flows
+
+### Schedule Creation
+1. User: "Help me plan my day"
+2. AI uses `suggest_quick_question`:
+   - Question: "When do you usually wake up?"
+   - Options: ["Before 6am", "6-8am", "8-10am", "After 10am"]
+3. User taps "6-8am"
+4. AI continues with personalized schedule
+
+### Goal Setting
+1. User: "I want to start exercising"
+2. AI uses `suggest_quick_question`:
+   - Question: "What's your current fitness level?"
+   - Options: ["Beginner", "Intermediate", "Advanced"]
+3. User taps → AI adapts advice
+
+---
+
+## Verification Plan
+
+### Automated Tests
+- Build verification: `npx tsc --noEmit`
+
+### Manual Verification
+- Start conversation about scheduling → Verify AI offers time questions
+- Start conversation about goals → Verify AI offers priority questions
+- Tap options → Verify answer is sent and AI responds

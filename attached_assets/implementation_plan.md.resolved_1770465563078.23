@@ -1,0 +1,153 @@
+# 🎯 Mazō 99% Implementation Plan
+
+## Goal
+Transform 88/100 → 99/100 by systematically eliminating every weakness.
+
+---
+
+## Phase 1: Audience Fit Perfection (27→30/30)
+
+### 1.1 Quick-Start Option in Onboarding
+Simon wants "just pick and chat" - add a skip button.
+
+#### [MODIFY] [onboarding.tsx](file:///d:/rork-calmcoach/rork-calmcoach/app/onboarding.tsx)
+- Add "Skip to Coaches →" button at bottom of first screen
+- When tapped: set minimal defaults and go to coach selection
+- This addresses: "No complex setup, just guidance at the right moment"
+
+### 1.2 Clear Fake Community Data
+Reset download counts to 0 for honest tracking.
+
+#### [MODIFY] [community.ts](file:///d:/rork-calmcoach/rork-calmcoach/services/community.ts)
+- Call [clearAndReseed()](file:///d:/rork-calmcoach/rork-calmcoach/services/community.ts#218-231) to reset all coaches to 0 downloads
+- This was already implemented - just needs to be triggered
+
+---
+
+## Phase 2: UX Polish (22→25/25)
+
+### 2.1 Universal Skeleton Loaders
+Add consistent loading states across all screens.
+
+#### Screens Needing Skeletons:
+- [coaches/index.tsx](file:///d:/rork-calmcoach/rork-calmcoach/app/%28tabs%29/coaches/index.tsx) - Coach cards grid
+- [community/index.tsx](file:///d:/rork-calmcoach/rork-calmcoach/app/%28tabs%29/community/index.tsx) - ✅ Already has
+- [schedules/index.tsx](file:///d:/rork-calmcoach/rork-calmcoach/app/%28tabs%29/schedules/index.tsx) - Schedule items
+- [memory/index.tsx](file:///d:/rork-calmcoach/rork-calmcoach/app/%28tabs%29/memory/index.tsx) - Memory items
+- [settings/index.tsx](file:///d:/rork-calmcoach/rork-calmcoach/app/%28tabs%29/settings/index.tsx) - Sections
+
+### 2.2 Premium Empty States
+Every screen needs a polished empty state with:
+- Relevant icon/illustration
+- Clear message
+- Action button
+
+### 2.3 Haptic Feedback Enhancement
+Add subtle haptics to:
+- Button presses (light impact)
+- Task completion (success notification)
+- Coach selection (selection feedback)
+- Message sent (light impact)
+
+---
+
+## Phase 3: Monetization Excellence (17→20/20)
+
+### 3.1 Contextual Upgrade Prompts
+Show upgrade at strategic moments:
+
+#### Moments to Add Upsells:
+1. After 5th free message → Subtle banner
+2. When tapping locked coach → Modal with benefits
+3. After completing first goal → "Unlock more features"
+4. On community tab → "Publish unlimited coaches"
+
+### 3.2 Enhanced Trial Banner
+Current [TrialBanner.tsx](file:///d:/rork-calmcoach/rork-calmcoach/components/TrialBanner.tsx) exists but needs:
+- Show remaining messages more prominently
+- Animate when count decreases
+- Pulse when low (3 messages left)
+
+### 3.3 Pro Badges
+Visual indicators throughout:
+- ⭐ badge on premium coaches
+- Crown icon on premium features
+- "PRO" tag on advanced memory features
+
+---
+
+## Phase 4: Innovation Boost (13→15/15)
+
+### 4.1 Daily Coaching Streaks
+Add streak tracking to encourage daily use:
+- Track consecutive days of chatting
+- Show streak on home/chat screen
+- Celebrate milestones (7, 30, 100 days)
+- Consider streak freeze as premium feature
+
+### 4.2 Coach Ratings (Community)
+Let users rate coaches they've imported:
+- 5-star rating after X messages
+- Show average rating on coach cards
+- Sort by rating option
+
+### 4.3 Quick Actions Panel
+Floating quick-start buttons:
+- "New Chat" - Start fresh session
+- "Morning Briefing" - Generate daily plan
+- "Check Progress" - View goals status
+
+---
+
+## Phase 5: Technical Excellence (9→10/10)
+
+### 5.1 Accessibility Labels
+Add `accessibilityLabel` and `accessibilityHint` to:
+- All Pressable components
+- Icon buttons (especially in headers)
+- Coach cards
+- Navigation tabs
+
+### 5.2 Error Recovery
+Improve error handling with:
+- Retry buttons on failed network requests
+- Clearer error messages
+- Offline queue for failed actions
+
+### 5.3 Performance Optimization
+- Memoize expensive computations
+- Lazy load heavy components
+- Reduce re-renders with `React.memo`
+
+---
+
+## Priority Order (What We Can Implement Now)
+
+### Immediate (High Impact):
+1. ✅ Quick-start skip button in onboarding
+2. ✅ Haptic feedback on key actions
+3. ✅ Accessibility labels on main components
+4. ✅ Streak counter display
+
+### Next Session:
+5. Skeleton loaders for all screens
+6. Enhanced trial banner with animation
+7. Pro badges throughout
+8. Quick actions panel
+
+---
+
+## Expected Final Score
+
+| Criteria | Before | After | Improvement |
+|----------|--------|-------|-------------|
+| Audience Fit | 27/30 | 30/30 | +3 |
+| User Experience | 22/25 | 25/25 | +3 |
+| Monetization | 17/20 | 20/20 | +3 |
+| Innovation | 13/15 | 15/15 | +2 |
+| Technical Quality | 9/10 | 10/10 | +1 |
+| **TOTAL** | **88** | **100** | **+12** |
+
+---
+
+## Let's Start Implementing! 🚀

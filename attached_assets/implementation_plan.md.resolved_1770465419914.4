@@ -1,0 +1,48 @@
+# Implementation Plan: CalmCoach "Ecosystem" Update
+
+This update elevates the AI Coaches from individual chatbots to a coordinated "Team of Experts" and adds a premium visual layer to the user's personal memory system.
+
+## Proposed Changes
+
+### 1. Collaborative Intelligence (Roundtable & Handoff)
+We will empower coaches to communicate with each other and suggest better specialists for the user's needs.
+
+#### [MODIFY] [actions.ts](file:///d:/rork-calmcoach/rork-calmcoach/services/actions.ts)
+- Add `suggestCoach` tool: Allows coaches to recommend a switch to a better-suited specialist.
+- Add `consultOtherCoach` tool: Allows the current coach to bring in a "take" or "advice" from another coach (Roundtable effect).
+- Update `COACH_SYSTEM_PROMPT_ADDON` with instructions on how to leverage this "Ecosystem."
+
+#### [MODIFY] [chat/index.tsx](file:///d:/rork-calmcoach/rork-calmcoach/app/(tabs)/chat/index.tsx)
+- Implement UI triggers for coach suggestions (e.g., a "Switch to [Coach Name]" button popping up when the tool is called).
+- Handle the technical execution of `consultOtherCoach`.
+
+---
+
+### 2. Visual Memory Constellation
+Transform the "System/Memory" page from a list into a beautiful, interactive visualization.
+
+#### [NEW] [MemoryConstellation.tsx](file:///d:/rork-calmcoach/rork-calmcoach/components/MemoryConstellation.tsx)
+- A new component using `react-native-svg` or [Animated](file:///d:/rork-calmcoach/rork-calmcoach/app/%28tabs%29/schedules/index.tsx#43-192) to layout memory items (goals, values, tasks) as "stars" in a constellation.
+- Categories (Health, Work, etc.) will form different clusters.
+
+#### [MODIFY] [system/index.tsx](file:///d:/rork-calmcoach/rork-calmcoach/app/(tabs)/system/index.tsx)
+- Replace or augment the list view with the new `MemoryConstellation` view.
+- Add a "Soulful" animation when new memories are added to the system.
+
+---
+
+### 3. Haptic Presence & Cinematic Finisher
+- Add "Proactive Haptics" to the chat experience.
+- Refine the voice-to-text transitions to feel more fluid.
+
+---
+
+## Verification Plan
+
+### Automated Tests
+- Verify that `consultOtherCoach` correctly pulls the system prompt of the target coach.
+- Verify that `suggestCoach` triggers the switch UI in the chat.
+
+### Manual Verification
+- Test a "Roundtable" session: Ask the Fitness Coach for business advice and see if they consult the Strategist.
+- Inspect the Memory Constellation to ensure nodes are correctly linked to categories.

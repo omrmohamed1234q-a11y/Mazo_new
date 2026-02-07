@@ -1,0 +1,39 @@
+# Enhancement Plan: The Living Heart (System 2.0)
+
+This plan transforms the **System** tab from a static list into a high-density, interactive dashboard that feels like the "Brain" of the application. It also addresses visibility issues by making enhancements more proactive and persistent.
+
+## User Review Required
+
+> [!IMPORTANT]
+> **Data Persistence**: We will make the "Memory Constellation" persistent, even when empty, by centering it around a "Core Identity" node derived from your user profile.
+
+## Proposed Changes
+
+### [System Dashboard]
+
+#### [MODIFY] [system/index.tsx](file:///d:/rork-calmcoach/rork-calmcoach/app/(tabs)/system/index.tsx)
+- **Persistent Hero**: Move the Constellation to the top as a fixed "Aura" that glows behind the user's name.
+- **Morning/Evening Brief**: Add a proactive "Coach's Brief" section that summarizes the day's outlook.
+- **Modular Cards**: Replace full-width list items with a 2-column grid for Goals and Tasks to increase information density.
+- **Direct Action**: Add "Quick Add" buttons for Goals/Tasks directly on the System screen.
+
+#### [MODIFY] [components/MemoryConstellation.tsx](file:///d:/rork-calmcoach/rork-calmcoach/components/MemoryConstellation.tsx)
+- **Core Node**: Add a central "User" node that exists even with 0 memory items.
+- **Ambient Life**: Add subtle "orbiting" particles to the constellation background to make it feel alive when idle.
+- **Node Labels**: Add floating labels or tooltips when tapping a star to see what it represents.
+
+### [AI Proactivity]
+
+#### [MODIFY] [services/actions.ts](file:///d:/rork-calmcoach/rork-calmcoach/services/actions.ts)
+- **Frequent Collaboration**: Update the system prompt to encourage "Internal Consultations" more frequently for complex user queries.
+- **Haptic Sequencing**: Add "Sequenced Haptics" (triple tap) for high-impact AI actions like completing a major goal.
+
+## Verification Plan
+
+### Automated Tests
+- Verify that [MemoryConstellation](file:///d:/rork-calmcoach/rork-calmcoach/components/MemoryConstellation.tsx#26-178) renders a central node when `memory` arrays are empty.
+- Verify that the grid layout in [SystemScreen](file:///d:/rork-calmcoach/rork-calmcoach/app/%28tabs%29/system/index.tsx#301-874) remains responsive on different screen widths.
+
+### Manual Verification
+- Test "Quick Add" buttons on the System screen and verify they sync with the Constellation real-time.
+- Check the "Coach's Brief" for natural phrasing and relevance to current goals.

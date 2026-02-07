@@ -1,0 +1,77 @@
+# Onboarding Tour Implementation Plan
+
+## Goal
+Create a **minimal, beautiful onboarding tour** that Simon's productivity-focused audience will love. The tour should:
+- Be fast (4-5 slides max)
+- Show value immediately
+- Use elegant animations
+- Demystify AI coaching
+- Get users to their first chat FAST
+
+---
+
+## Design Philosophy (Simon's Brief)
+> "An interface that demystifies what AI agents can do and just lets you start"
+
+- **No walls of text** - Visual + short copy
+- **Progress indicator** - Show 1/4, 2/4, etc.
+- **Skip always visible** - Respect user's time
+- **Premium feel** - Gradients, blur, subtle motion
+
+---
+
+## Tour Slides
+
+### Slide 1: "Your AI Coaches"
+- **Visual**: Coach avatars floating in
+- **Copy**: "5 specialized coaches. Zero setup."
+- **Highlight**: Free tier available
+
+### Slide 2: "Pick & Chat"
+- **Visual**: Coach selection → chat bubble animation
+- **Copy**: "Choose a coach. Start talking. Get clarity."
+- **Highlight**: System tab animation
+
+### Slide 3: "It Learns You"
+- **Visual**: Memory/brain animation with connected nodes
+- **Copy**: "Mazō remembers your goals, values, and patterns."
+- **Highlight**: Context tab visualization
+
+### Slide 4: "Build Your System"
+- **Visual**: Life Atlas map preview
+- **Copy**: "Track progress. Build momentum."
+- **Highlight**: Streak badge animation
+
+### Final CTA: "Let's Begin"
+- **Button**: "Start Coaching" → Routes to chat
+- **Secondary**: "Explore First" → Routes to coaches tab
+
+---
+
+## Technical Implementation
+
+### New File
+`components/OnboardingTour.tsx`
+
+### Features
+1. **State**: Track `hasSeenTour` in AsyncStorage
+2. **Modal overlay** with blur background
+3. **Swipe/tap navigation** between slides
+4. **Progress dots** at bottom
+5. **Skip button** always visible
+6. **Haptic feedback** on transitions
+
+### Integration Points
+- [app/_layout.tsx](file:///d:/rork-calmcoach/rork-calmcoach/app/_layout.tsx): Show tour on first launch
+- [providers/AppProvider.tsx](file:///d:/rork-calmcoach/rork-calmcoach/providers/AppProvider.tsx): Add `hasSeenTour` state
+- [settings/index.tsx](file:///d:/rork-calmcoach/rork-calmcoach/app/%28tabs%29/settings/index.tsx): Add "Replay Tour" option
+
+---
+
+## Verification
+- [ ] Tour appears on first launch only
+- [ ] All 4 slides render correctly
+- [ ] Animations are smooth (60fps)
+- [ ] "Skip" works from any slide
+- [ ] "Start Coaching" navigates to chat
+- [ ] "Replay Tour" option works in settings

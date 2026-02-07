@@ -1,0 +1,27 @@
+# Implementation Plan - Schedule Integration & AI Loop
+
+The user is experiencing a gap where answering questions doesn't lead to a visible schedule. I've identified that the AI isn't notified when questions are done, and generated schedules are stored in a format that the active "Schedules" tab doesn't display.
+
+## Proposed Changes
+
+### [Component] [Chat Screen](file:///d:/rork-calmcoach/rork-calmcoach/app/(tabs)/chat/index.tsx)
+- **AI Feedback Loop**: Update `handleQuestionsComplete` to automatically send a message to the AI ($e.g. "I've finished the questions. Please build my schedule!"$) so the AI can proceed.
+- **Schedule Parsing**: Add a `useEffect` to watch the last assistant message and call [parseScheduleFromResponse](file:///d:/rork-calmcoach/rork-calmcoach/services/intent.ts#179-247) if a schedule is detected in the text. This will show the "Schedule Ready" approval card.
+
+### [Component] [AppProvider](file:///d:/rork-calmcoach/rork-calmcoach/providers/AppProvider.tsx)
+- **Schedule Unpacking**: Update `approveSchedule` to iterate through the `timeBlocks` of a [GeneratedSchedule](file:///d:/rork-calmcoach/rork-calmcoach/types/index.ts#156-163) and create corresponding [ScheduleItem](file:///d:/rork-calmcoach/rork-calmcoach/types/index.ts#164-176)s.
+- **Persistence**: Ensure the unpacked items are correctly persisted.
+
+### [Component] [Schedules Screen](file:///d:/rork-calmcoach/rork-calmcoach/app/(tabs)/schedules/index.tsx)
+- **Sync**: Verify that the screen correctly re-renders when `memory.scheduleItems` is updated via the unpacking logic.
+
+## Verification Plan
+
+### Manual Verification
+1. **Questions to Schedule Flow**: 
+   - Start a question session.
+   - Answer all questions.
+   - Verify that the AI automatically receives a message and responds with a schedule.
+   - Verify that the "Schedule Ready" card appears.
+   - Click "Add to Schedules".
+   - Navigate to the "Schedules" tab and verify the new items are visible.

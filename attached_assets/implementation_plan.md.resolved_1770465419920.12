@@ -1,0 +1,49 @@
+# Implementation Plan: AI Voice & Performance Fixes
+
+This plan aims to resolve current build issues related to list virtualization and implement a brand-new AI Voice feature that brings the assistant to life, similar to ChatGPT.
+
+## User Review Required
+
+> [!IMPORTANT]
+> **AI Voice Costs**: Implementing "ChatGPT-like" quality requires the OpenAI TTS API, which has a small cost per character. I will implement `expo-speech` (Free, System Voices) as the default, with an option to upgrade to Premium Voices.
+
+## Proposed Changes
+
+---
+
+### [Component] Dependencies & Infrastructure
+
+#### [FIX] [package.json](file:///d:/rork-calmcoach/rork-calmcoach/package.json)
+- Ensure `@shopify/flash-list` and `expo-speech` are correctly installed.
+- Resolve peer dependency conflicts with React 19.
+
+---
+
+### [Component] AI Voice Integration
+
+#### [NEW] [useSpeech.ts](file:///d:/rork-calmcoach/rork-calmcoach/hooks/useSpeech.ts)
+- Create a hook to manage speech synthesis.
+- Support both `expo-speech` (local) and OpenAI TTS (remote).
+- Handle interrupt/stop when a new message is sent or recording starts.
+
+#### [MODIFY] [AppProvider.tsx](file:///d:/rork-calmcoach/rork-calmcoach/providers/AppProvider.tsx)
+- Add `isVoiceEnabled` to global state.
+- Trigger speech synthesis automatically when the AI coach sends a message (if enabled).
+
+#### [MODIFY] [SettingsScreen](file:///d:/rork-calmcoach/rork-calmcoach/app/(tabs)/settings/index.tsx)
+- Add a new "Voice & Audio" section.
+- Toggle for "AI Voice Response".
+- Selection for Voice Gender/Style.
+
+---
+
+## Verification Plan
+
+### Automated Tests
+- N/A (UI and Audio focused)
+
+### Manual Verification
+1. **Dependency Fix**: Verify `npm run start` works without `@shopify/flash-list` resolution errors.
+2. **Chat Virtualization**: Verify smooth scrolling in [ChatScreen](file:///d:/rork-calmcoach/rork-calmcoach/app/%28tabs%29/chat/index.tsx#50-1001) with `FlashList`.
+3. **Voice Toggle**: Enable Voice in Settings and verify the AI speaks when responding in chat.
+4. **Interruption**: Verify that starting a new recording stops the current AI speech.

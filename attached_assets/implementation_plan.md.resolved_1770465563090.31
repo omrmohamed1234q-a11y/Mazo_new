@@ -1,0 +1,29 @@
+# Local Community Coaches
+
+## Goal
+Switch the "Community" tab to use purely local data, removing the dependency on Supabase. This ensures the app displays only the coaches "we built together" and functions fully offline.
+
+## User Review Required
+> [!IMPORTANT]
+> This change will disconnect the app from Supabase for the Community Feed. The "Community" tab will now show a static list of locally defined coaches.
+
+## Proposed Changes
+
+### Data Layer
+#### [MODIFY] [constants/coaches.ts](file:///d:/rork-calmcoach/rork-calmcoach/constants/coaches.ts)
+- Define and export `FEATURED_COACHES` array containing the core coaches (Clarifier, Strategist, etc.) and potentially some example "community" coaches.
+
+### Service Layer
+#### [MODIFY] [services/community.ts](file:///d:/rork-calmcoach/rork-calmcoach/services/community.ts)
+- **Refactor [fetchFeed](file:///d:/rork-calmcoach/rork-calmcoach/services/community.ts#39-84)**: Return `FEATURED_COACHES` directly.
+- **Refactor [fetchFeedLight](file:///d:/rork-calmcoach/rork-calmcoach/services/community.ts#85-113)**: Return paginated slice of `FEATURED_COACHES`.
+- **Refactor [fetchCoachDetails](file:///d:/rork-calmcoach/rork-calmcoach/services/community.ts#114-143)**: Find coach in `FEATURED_COACHES`.
+- **Disable** [publishCoach](file:///d:/rork-calmcoach/rork-calmcoach/services/community.ts#144-165), [incrementDownload](file:///d:/rork-calmcoach/rork-calmcoach/services/community.ts#166-180), [reportCoach](file:///d:/rork-calmcoach/rork-calmcoach/services/community.ts#181-199) (or mock them to do nothing/log to console).
+
+## Verification Plan
+
+### Manual Verification
+- Open "Community" tab.
+- Verify the list shows the local coaches.
+- Verify clicking a coach shows details correctly.
+- Verify "Load More" (if pagination is tested) or just list rendering.

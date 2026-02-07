@@ -1,0 +1,32 @@
+# Enhancement Plan: The Zen Command (System 3.0)
+
+Accepting the feedback that System 2.0 felt unpolished. This plan deletes the cluttered components and introduces a "Zen" aesthetic—minimalist, high-density, and premium.
+
+## User Review Required
+
+> [!WARNING]
+> **Component Deletion**: We are removing the [MemoryConstellation](file:///d:/rork-calmcoach/rork-calmcoach/components/MemoryConstellation.tsx#26-204) from the System tab as it felt "engineering-heavy" and replacing it with a more atmospheric "System Pulse."
+
+## Proposed Changes
+
+### [Zen Dashboard Redesign]
+
+#### [MODIFY] [system/index.tsx](file:///d:/rork-calmcoach/rork-calmcoach/app/(tabs)/system/index.tsx)
+- **Delete System 2.0 Clutter**: Remove the Constellation card, Status Grid, and Briefing Section in their current form.
+- **Bento Grid Layout**: Introduce an elegant "Bento" layout where Goals, Tasks, and Insights are grouped into cohesive, glassmorphic blocks.
+- **The System Pulse**: Replace the star map with a subtle, breathing background gradient flare that reacts to the amount of data in the system (more vibrant as you grow).
+- **Refined Typography**: Use larger headings for sections and cleaner secondary text.
+
+#### [NEW] [components/SystemPulse.tsx](file:///d:/rork-calmcoach/rork-calmcoach/components/SystemPulse.tsx)
+- Create a purely decorative but beautiful breathing light component that serves as the "Soul" of the system without the complexity of a star map.
+
+### [Functional Polishing]
+
+#### [MODIFY] [app/first-launch.tsx](file:///d:/rork-calmcoach/rork-calmcoach/app/first-launch.tsx)
+- Ensure the transition from onboarding to the new System screen feels cinematic and intentional.
+
+## Verification Plan
+
+### Manual Verification
+- Verify the new Bento layout is perfectly aligned and lacks the clipping issues found in V2.
+- Test the "Pulse" animation to ensure it feels "breathing" and not distracting.

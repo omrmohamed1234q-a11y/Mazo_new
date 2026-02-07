@@ -1,0 +1,26 @@
+# Implementation Plan: Rename first-launch to onboarding
+
+The user wants to replace the `/first-launch` route with a new name (the "API name") while keeping the core onboarding/chat functionality shown in the previous screenshots. We will rename the file to `onboarding.tsx` and update all navigation paths.
+
+## Proposed Changes
+
+### [onboarding.tsx](file:///d:/rork-calmcoach/rork-calmcoach/app/onboarding.tsx) [NEW]
+- Create a new file `app/onboarding.tsx` by copying the content of [app/first-launch.tsx](file:///d:/rork-calmcoach/rork-calmcoach/app/first-launch.tsx).
+- Rename the exported component to `OnboardingScreen`.
+
+### [first-launch.tsx](file:///d:/rork-calmcoach/rork-calmcoach/app/first-launch.tsx) [DELETE]
+- Delete the old file after the new one is confirmed working.
+
+### [_layout.tsx](file:///d:/rork-calmcoach/rork-calmcoach/app/_layout.tsx)
+- Update `<Stack.Screen name="first-launch" />` to `<Stack.Screen name="onboarding" />`.
+
+### [mazo-intro.tsx](file:///d:/rork-calmcoach/rork-calmcoach/app/mazo-intro.tsx)
+- Update all `router.replace('/first-launch')` calls to `router.replace('/onboarding')`.
+
+## Verification Plan
+
+### Manual Verification
+1. **Navigation Check**: Start at `mazo-intro`.
+2. **Skip Test**: Click "Skip" and verify it navigates to `/onboarding` (Coach selection).
+3. **Chat Test**: Send a message and verify it navigates to `/onboarding?initialMessage=...` (Intro chat).
+4. **Functionality**: Ensure coach creation and name collection still work perfectly on the new route.

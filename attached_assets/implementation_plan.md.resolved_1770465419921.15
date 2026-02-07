@@ -1,0 +1,112 @@
+# Implementation Plan: Path to 100/100
+
+> **Goal**: Elevate CalmCoach to a perfect score across all 5 judging criteria before submission.  
+> **Timeline**: ~10 hours of focused work
+
+---
+
+## 📊 Updated Score Gap Analysis
+
+| Criterion | Current | Target | Gap |
+|---|---|---|---|
+| Audience Fit (30%) | 27 | **30** | +3 |
+| User Experience (25%) | 21 | **25** | +4 |
+| Monetization (20%) | 17 | **20** | +3 |
+| Innovation (15%) | 12 | **15** | +3 |
+| Technical Quality (10%) | 7 | **10** | +3 |
+| **TOTAL** | **84** | **100** | +16 |
+
+---
+
+## 🤝 Phase 1: Coach Sharing (Audience Fit) [NEW PRIORITY]
+### 1.1 Export/Import Custom Coaches [+3 points]
+Simon's brief explicitly asks for "share AI coaches." This is critical.
+
+- [ ] Add "Share" button to custom coach card
+- [ ] Generates a short JSON code (clipboard)
+- [ ] Add "Import Coach" button in Coaches tab
+- [ ] Validate and save shared coach
+
+**Files**: `app/(tabs)/coaches/index.tsx`, `utils/coachShim.ts`
+
+---
+
+## 🎨 Phase 2: User Experience (25/25)
+
+### 2.1 Dark Mode Toggle [+2 points]
+Users should control their experience.
+
+- [ ] Add toggle in Settings screen
+- [ ] Persist preference in AsyncStorage
+- [ ] Apply to all screens via ThemeProvider
+
+**Files**: `app/(tabs)/settings/index.tsx`, [providers/ThemeProvider.tsx](file:///d:/rork-calmcoach/rork-calmcoach/providers/ThemeProvider.tsx)
+
+---
+
+## 💰 Phase 3: Monetization (20/20)
+
+### 3.1 Add 7-Day Free Trial [+2 points]
+Simon's audience values "try before buy."
+
+- [ ] Configure trial in RevenueCat dashboard
+- [ ] Update paywall UI to show trial badge
+- [ ] Add "Start Free Trial" CTA
+
+**Files**: [app/paywall.tsx](file:///d:/rork-calmcoach/rork-calmcoach/app/paywall.tsx), RevenueCat Dashboard
+
+---
+
+## 🚀 Phase 4: Innovation (15/15)
+
+### 4.1 Proactive Push Notifications [+1 point]
+AI sends insights *before* user asks.
+
+- [ ] "You haven't checked in today. Energy usually drops by now. Quick check-in?"
+- [ ] Trigger based on time + last interaction
+
+**Files**: `services/notifications.ts` (NEW), [providers/AppProvider.tsx](file:///d:/rork-calmcoach/rork-calmcoach/providers/AppProvider.tsx)
+
+---
+
+## 🔧 Phase 5: Technical Quality (10/10)
+
+### 5.1 Add Basic E2E Test [+1 point]
+- [ ] Install Detox or Maestro
+- [ ] Write one test: "User can complete onboarding and send a message"
+- [ ] Document in README
+
+**Files**: `e2e/` (NEW), [package.json](file:///d:/rork-calmcoach/rork-calmcoach/package.json)
+
+---
+
+## 📋 Priority Order (by Impact)
+
+| Order | Task | Points | Effort |
+|---|---|---|---|
+| 1 | **Coach Sharing** | +3 | Medium |
+| 2 | Dark Mode Toggle | +2 | Low |
+| 3 | 7-Day Free Trial | +2 | Low |
+| 4 | Proactive Notifications | +2 | Medium |
+| 5 | E2E Test | +1 | Medium |
+
+---
+
+## ✅ Verification Checklist
+
+Before submission:
+- [ ] All 5 judging criteria at 100%
+- [ ] Demo video recorded (2-3 min)
+- [ ] Written proposal complete
+- [ ] TestFlight link ready
+- [ ] RevenueCat integration documented
+
+---
+
+## User Review Required
+
+> [!IMPORTANT]
+> Before I begin implementation, please confirm:
+> 1. **Priority order** – Should I start with Dark Mode + Interactive Atlas, or adjust?
+> 2. **Trial period** – Is 7 days the right length, or prefer 3/14?
+> 3. **Push notifications** – Do you want this for MVP or skip for now?

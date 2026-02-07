@@ -1,0 +1,49 @@
+# Coach Sharing Enhancement Plan
+
+## Current State ✅
+- Export: Copies base64 code to clipboard via Alert
+- Import: Modal with text input for pasting code  
+- Located in Coaches tab with Copy/Download icons
+
+## Enhancements for Competition
+
+### 1. Replace Native Share (High Impact)
+Use `expo-sharing` or `react-native-share` for native share sheet:
+- Share via WhatsApp, Messages, Email, etc.
+- More discoverable than clipboard copy
+- Feels more "real" to judges
+
+### 2. Share Icon Visibility
+Replace small Copy icon with prominent "Share" button with label
+
+### 3. Deep Link Support (Optional)
+Generate shareable links like `calmcoach://import/[code]`
+- Opens app and auto-imports coach
+- Premium feature opportunity
+
+### 4. QR Code Sharing (Stretch)
+Generate QR code for coach export
+- Scan to import
+
+---
+
+## Recommended Changes
+
+#### [MODIFY] [coaches/index.tsx](file:///d:/rork-calmcoach/rork-calmcoach/app/(tabs)/coaches/index.tsx)
+- Replace Copy icon with Share icon + label
+- Use native share sheet instead of Alert
+- Add share count to coach card (optional)
+
+---
+
+## Quick Win (5 min fix)
+Just add `expo-sharing` and replace export Alert with native share:
+```js
+import * as Sharing from 'expo-sharing';
+
+// In handleExportCoach:
+await Sharing.shareAsync(undefined, {
+  dialogTitle: 'Share Coach',
+  message: `Import my coach "${coachName}" in CalmCoach!\n\nCode: ${code}`
+});
+```

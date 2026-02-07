@@ -1,0 +1,33 @@
+# Enhancement Plan: "Systemic WOW" & Personal Operating System
+
+This plan focuses on elevating the app's user experience for Simon's competition by emphasizing "Systems" and "Productivity" through visual feedback and transparency.
+
+## Proposed Changes
+
+### [Mazo AI Intelligence]
+#### [MODIFY] [AIFace.tsx](file:///d:/rork-calmcoach/rork-calmcoach/components/AIFace.tsx)
+- Add a new `insight` expression (surprised/happy eyes + subtle glow).
+- Add `celebrate` expression (sparkle eyes).
+
+#### [NEW] [InsightPulse.tsx](file:///d:/rork-calmcoach/rork-calmcoach/components/InsightPulse.tsx)
+- Create a reusable animation component that triggers a ripple/glitter effect when the AI "captures" a new memory or goal.
+
+### [Chat Experience]
+#### [MODIFY] [index.tsx](file:///d:/rork-calmcoach/rork-calmcoach/app/(tabs)/chat/index.tsx)
+- **Insight Captured Celebration**: Trigger the `InsightPulse` animation when [detectIntent](file:///d:/rork-calmcoach/rork-calmcoach/services/intent.ts#39-107) yields a new goal, value, or preference.
+- **System Operating HUD**: Add a sleek, collapsible "Operating HUD" at the top of the chat (under the header) that shows:
+  - Current Operating Principles (extracted from context).
+  - Active Constraints (e.g., "Limited time today").
+  - This makes the "System" visible and reinforces that the coach is "Listening".
+
+### [Personal Context]
+#### [MODIFY] [index.tsx](file:///d:/rork-calmcoach/rork-calmcoach/app/(tabs)/context/index.tsx)
+- Refactor the UI to use a "Premium Card" layout with icons for each section.
+- Add "Value Tags" visualization instead of just a raw text input for values.
+
+## Verification Plan
+### Manual Verification
+1. Open Chat and share a specific preference (e.g., "I like direct feedback").
+2. Observe the **Insight Pulse** animation and Mazo's **Aha!** expression.
+3. Open the **System HUD** and verify the new preference is listed as an "Active Principle".
+4. Navigate to the **Context** tab and verify the new "Premium" UI layout.

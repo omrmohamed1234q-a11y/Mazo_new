@@ -1,0 +1,106 @@
+# CalmCoach Enhancement Plan — 8/10 → 10/10
+
+Transform CalmCoach into a premium, polished coaching app with improved code quality, stunning UI/UX, and robust features.
+
+---
+
+## Proposed Changes
+
+### Component: UI Foundation
+New reusable components for consistency and polish.
+
+#### [NEW] [Toast.tsx](file:///d:/rork-calmcoach/rork-calmcoach/components/Toast.tsx)
+- Global toast notification system for errors, success, and info messages
+- Animated slide-in/out with auto-dismiss
+- Replaces silent console.log errors with user feedback
+
+#### [NEW] [SkeletonLoader.tsx](file:///d:/rork-calmcoach/rork-calmcoach/components/SkeletonLoader.tsx)
+- Premium loading skeleton animations
+- Shimmer effect for chat messages, cards, lists
+
+#### [NEW] [GlassCard.tsx](file:///d:/rork-calmcoach/rork-calmcoach/components/GlassCard.tsx)
+- Reusable glassmorphism card component
+- Blur backdrop with subtle borders
+
+---
+
+### Component: Theme System
+Dark mode support and enhanced theming.
+
+#### [MODIFY] [colors.ts](file:///d:/rork-calmcoach/rork-calmcoach/constants/colors.ts)
+- Add dark mode color palette
+- Create theme context for dynamic switching
+
+#### [NEW] [ThemeProvider.tsx](file:///d:/rork-calmcoach/rork-calmcoach/providers/ThemeProvider.tsx)
+- System preference detection
+- Toggle between light/dark modes
+- Persist preference to AsyncStorage
+
+---
+
+### Component: Enhanced Chat Experience
+
+#### [MODIFY] [chat/index.tsx](file:///d:/rork-calmcoach/rork-calmcoach/app/(tabs)/chat/index.tsx)
+- Add typing indicator with animated dots
+- Add message reactions (helpful/not helpful)
+- Improve scroll behavior with scroll-to-bottom button
+- Add network status indicator
+
+#### [MODIFY] [MessageBubble.tsx](file:///d:/rork-calmcoach/rork-calmcoach/components/MessageBubble.tsx)
+- Add copy message functionality
+- Add reaction buttons
+- Animate message appearance
+- Support dark mode colors
+
+---
+
+### Component: Settings Enhancements
+
+#### [MODIFY] [settings/index.tsx](file:///d:/rork-calmcoach/rork-calmcoach/app/(tabs)/settings/index.tsx)
+- Add dark mode toggle
+- Add "Rate App" and "Share" options
+- Improve section animations
+
+---
+
+### Component: Error Handling
+
+#### [NEW] [ErrorBoundary.tsx](file:///d:/rork-calmcoach/rork-calmcoach/components/ErrorBoundary.tsx)
+- Catch React errors gracefully
+- Show friendly error screen with retry option
+
+#### [MODIFY] [AppProvider.tsx](file:///d:/rork-calmcoach/rork-calmcoach/providers/AppProvider.tsx)
+- Add toast notifications for save/error events
+- Wrap async operations with try-catch
+
+---
+
+### Component: Network & Offline
+
+#### [NEW] [NetworkStatus.tsx](file:///d:/rork-calmcoach/rork-calmcoach/components/NetworkStatus.tsx)
+- Show banner when offline
+- Queue messages for retry when back online
+
+---
+
+## Verification Plan
+
+### Manual Verification
+1. **Run the app**: `npx expo start` and press `w` for web
+2. **Test dark mode**: Toggle in Settings, verify all screens adapt
+3. **Test toast notifications**: Trigger an error, verify toast appears
+4. **Test offline banner**: Disconnect network, verify banner shows
+5. **Test message animations**: Send messages, verify smooth animations
+6. **Test reactions**: Tap reaction buttons on messages
+
+---
+
+## Implementation Order
+1. Toast notification system (foundation for error handling)
+2. Theme provider with dark mode
+3. Enhanced color palette
+4. Update MessageBubble with animations & reactions
+5. Add skeleton loaders
+6. Network status indicator
+7. Settings enhancements
+8. Error boundaries

@@ -1,0 +1,191 @@
+review this app
+1. The App Concept: AI Strategy & Coaching
+Simon is looking for an app that transforms AI from a generic chatbot into a focused, contextually aware coach.
+
+The Problem: High-level coaching is valuable but inaccessible to many.
+
+The Vision: An app that understands the user’s "Who Am I" page—their values, beliefs, and current projects.
+
+Specialist Modes: The app should have specific modes to help users think through decisions or work through complex problems.
+
+Platform Shift: While Simon currently builds these systems in Notion, he wants a native app experience that is more powerful and easier to navigate.
+
+2. Target Audience & Demographics
+If you are building for Simon, these are the people you are designing for:
+
+Primary Users: Entrepreneurs, small business owners, and "overwhelmed" high-achievers.
+
+Brain Type: People whose brains "fire very fast" and need help clarifying and focusing their energy.
+
+Demographics: * Age: 25–45 years old.
+
+Gender: Majority male (based on his YouTube data).
+
+Hardware: Primarily iOS users.
+
+Tech Literacy: They want to leverage AI but may not be "tech-savvy" enough to build their own prompts or systems.
+
+3. Design Philosophy: "Intentional Tech"
+Simon was very clear about the aesthetic and functional "vibe" he expects:
+
+Form & Function: He is a "big lover" of simple, clean design.
+
+Less is More: His ethos is Intentional Tech—tools that help people do less but better.
+
+Minimalism: Avoid clutter. The interface should feel like it's helping you focus, not giving you more to manage.
+
+4. Key Q&A Insights
+During the stream, Simon provided deeper technical guidance on how the AI should behave:
+
+Structured Process: He believes coaching should not be a "free-form chat." It needs to be a structured process of questioning and responding to gather context before giving advice.
+
+Action-Focused Output: The goal of the AI is to lead the user toward a decision or an action, not just more conversation.
+
+Consumption vs. Creation: A key metric for the app should be its ability to tell the user when to stop chatting and start doing. The tool should not become a distraction itself.
+
+Simon's "Pro-Tip"
+Simon mentioned he shared a supplemental document in the Discord channel. If you haven't seen it yet, that document contains his specific thoughts on:
+
+The Challenge
+
+The Opportunity
+
+Possible Features
+
+Note: Simon also mentioned that he is open to being DMed if you have specific questions about building coaching agent instructions!)
+
+
+(. The "YouTube Video" Philosophy for Apps
+Simon compared the success of an app to the success of a YouTube video. He believes your app must follow a similar engagement loop:
+
+The Click: You must make the story of what you promise so clear that the "click" (or download) is undeniably easy to make.
+
+The Delivery: The app must deliver on its promise immediately. If the first moment in the app doesn't provide value, you’ve lost the user.
+
+Trust Building: This immediate delivery is what builds long-term trust and converts a "consumer" into a "user."
+
+2. Specific Design & Usage Insights
+Simon shared some surprisingly technical details about his audience that should influence your UI/UX choices:
+
+The "Big Screen" Habit: He noted that a large portion of his audience watches his content on TVs. This suggests they value high-visibility, clean layouts that might even work well in "lean-back" or focused environments.
+
+The "AgentOS" Heritage: Simon mentioned he currently builds these coaching systems in Notion (often referred to as his "AgentOS"). If you are building for him, looking at how Notion structures data might give you a competitive edge.
+
+Minimalism as a Feature: He explicitly identified himself as a fan of minimalist design, coffee, and intentionality. Cluttered apps with too many buttons will likely be a "turn-off" for his judging style.
+
+3. The "Action-Focused" Guardrail
+One of Simon's most important points was about the "trap" of AI. He doesn't want an app that users just talk to for hours:
+
+"How do we ensure the tool itself doesn't become the distraction?"
+
+His answer was Structure. He wants a coach that:
+
+Gathers Context: Asks specific questions about who you are and what your goals are.
+
+Specialist Modes: Moves into a specific "mode" (e.g., a strategist, a cheerleader, or a critic).
+
+The Exit: Provides a structured, action-oriented output that tells the user to put the phone down and go work.
+
+4. Personal Context & Reachability
+Background: Simon revealed he works as a freelance creative in theatre and film, which explains his focus on "storytelling" and "form."
+
+Open Door: He invited participants to DM him on social media (Twitter/X) if they had specific questions about building coaching agent instructions.
+
+Deadline Alert: He reminded everyone that the deadline is February 12th, emphasizing that speed and execution are key.)
+
+
+this was a QA session made by the combe and this what simon said and the insights please review the app based on this (Based on the transcript, here is everything related to Simon, his app vision, and his target audience:
+
+1. The App Concept: AI Strategy & Coaching
+Simon is looking for an app that transforms AI from a generic chatbot into a focused, contextually aware coach.
+
+The Problem: High-level coaching is valuable but inaccessible to many.
+
+The Vision: An app that understands the user’s "Who Am I" page—their values, beliefs, and current projects.
+
+Specialist Modes: The app should have specific modes to help users think through decisions or work through complex problems.
+
+Platform Shift: While Simon currently builds these systems in Notion, he wants a native app experience that is more powerful and easier to navigate.
+
+2. Target Audience & Demographics
+If you are building for Simon, these are the people you are designing for:
+
+Primary Users: Entrepreneurs, small business owners, and "overwhelmed" high-achievers.
+
+Brain Type: People whose brains "fire very fast" and need help clarifying and focusing their energy.
+
+Demographics: * Age: 25–45 years old.
+
+Gender: Majority male (based on his YouTube data).
+
+Hardware: Primarily iOS users.
+
+Tech Literacy: They want to leverage AI but may not be "tech-savvy" enough to build their own prompts or systems.
+
+3. Design Philosophy: "Intentional Tech"
+Simon was very clear about the aesthetic and functional "vibe" he expects:
+
+Form & Function: He is a "big lover" of simple, clean design.
+
+Less is More: His ethos is Intentional Tech—tools that help people do less but better.
+
+Minimalism: Avoid clutter. The interface should feel like it's helping you focus, not giving you more to manage.
+
+4. Key Q&A Insights
+During the stream, Simon provided deeper technical guidance on how the AI should behave:
+
+Structured Process: He believes coaching should not be a "free-form chat." It needs to be a structured process of questioning and responding to gather context before giving advice.
+
+Action-Focused Output: The goal of the AI is to lead the user toward a decision or an action, not just more conversation.
+
+Consumption vs. Creation: A key metric for the app should be its ability to tell the user when to stop chatting and start doing. The tool should not become a distraction itself.
+
+Simon's "Pro-Tip"
+Simon mentioned he shared a supplemental document in the Discord channel. If you haven't seen it yet, that document contains his specific thoughts on:
+
+The Challenge
+
+The Opportunity
+
+Possible Features
+
+Note: Simon also mentioned that he is open to being DMed if you have specific questions about building coaching agent instructions!)
+
+
+(. The "YouTube Video" Philosophy for Apps
+Simon compared the success of an app to the success of a YouTube video. He believes your app must follow a similar engagement loop:
+
+The Click: You must make the story of what you promise so clear that the "click" (or download) is undeniably easy to make.
+
+The Delivery: The app must deliver on its promise immediately. If the first moment in the app doesn't provide value, you’ve lost the user.
+
+Trust Building: This immediate delivery is what builds long-term trust and converts a "consumer" into a "user."
+
+2. Specific Design & Usage Insights
+Simon shared some surprisingly technical details about his audience that should influence your UI/UX choices:
+
+The "Big Screen" Habit: He noted that a large portion of his audience watches his content on TVs. This suggests they value high-visibility, clean layouts that might even work well in "lean-back" or focused environments.
+
+The "AgentOS" Heritage: Simon mentioned he currently builds these coaching systems in Notion (often referred to as his "AgentOS"). If you are building for him, looking at how Notion structures data might give you a competitive edge.
+
+Minimalism as a Feature: He explicitly identified himself as a fan of minimalist design, coffee, and intentionality. Cluttered apps with too many buttons will likely be a "turn-off" for his judging style.
+
+3. The "Action-Focused" Guardrail
+One of Simon's most important points was about the "trap" of AI. He doesn't want an app that users just talk to for hours:
+
+"How do we ensure the tool itself doesn't become the distraction?"
+
+His answer was Structure. He wants a coach that:
+
+Gathers Context: Asks specific questions about who you are and what your goals are.
+
+Specialist Modes: Moves into a specific "mode" (e.g., a strategist, a cheerleader, or a critic).
+
+The Exit: Provides a structured, action-oriented output that tells the user to put the phone down and go work.
+
+4. Personal Context & Reachability
+Background: Simon revealed he works as a freelance creative in theatre and film, which explains his focus on "storytelling" and "form."
+
+Open Door: He invited participants to DM him on social media (Twitter/X) if they had specific questions about building coaching agent instructions.
+
+Deadline Alert: He reminded everyone that the deadline is February 12th, emphasizing that speed and execution are key.)

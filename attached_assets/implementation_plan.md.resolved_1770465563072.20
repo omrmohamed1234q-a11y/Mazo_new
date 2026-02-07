@@ -1,0 +1,44 @@
+# Path to 100: Shipyard Creator Contest
+
+This plan outlines the final set of high-impact features and polish required to secure a perfect **100/100 score** in the Shipyard Creator Contest, specifically for **Simon @BetterCreating**.
+
+## Proposed Changes
+
+### 1. Community Discovery Feed
+Add a "Discovery" section to the Coaches screen. This transforms the app from a personal tool into a community platform, fulfilling Simon's requirement for "browsing and sharing" at scale.
+- **Featured Coaches**: A horizontal carousel of high-quality, pre-built custom coaches.
+- **Simon's Picks**: A curated set of coaches focused on "System Building" and "Minimalism."
+
+### 2. Coach Creator Monetization
+Enhance the "Start from Template" flow to better differentiate between free and premium templates.
+- **Premium Indicators**: Distinct visual badges for Pro templates.
+- **Paywall In-flow**: Seamlessly trigger the paywall when a Pro template is selected, explaining *why* it's premium (e.g., "Advanced Executive Function Logic").
+
+### 3. Share Sheet 2.0
+Make sharing feel like a "wow" moment.
+- **Invite Codes**: Clearly label shareable codes as "Neural Link Access Codes."
+- **Social Preview**: Add a simulated "Preview" of what the shared coach looks like to others.
+
+---
+
+## Technical Tasks
+
+### [Component] [CoachesScreen](file:///d:/rork-calmcoach/rork-calmcoach/app/%28tabs%29/coaches/index.tsx#47-651) (app/(tabs)/coaches/index.tsx)
+- [MODIFY] Add `DiscoverySection` component.
+- [MODIFY] Implement `FeaturedCoaches` data and rendering.
+- [MODIFY] Update template selection to handle Pro-only templates with an inline nudge.
+
+### [Component] `CoachCard` (components/CoachCard.tsx)
+- [MODIFY] Add "Trending" or "Featured" badges for community coaches.
+
+---
+
+## Verification Plan
+
+### Automated Verification
+- Use the browser agent to navigate the new Discovery section.
+- Verify that clicking a Pro template triggers the paywall.
+- Verify that custom coaches can still be exported and imported normally.
+
+### Manual Verification
+- Review the design aesthetic to ensure it maintains Simon's "Minimalist" requirement while adding these new sections.

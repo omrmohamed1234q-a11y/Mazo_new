@@ -1,0 +1,30 @@
+# Plan: Fix Onboarding Flow and Coach Selection UI
+
+The goal is to fix the layout issues in [first-launch.tsx](file:///d:/rork-calmcoach/rork-calmcoach/app/first-launch.tsx) where the coach selection page is not scrollable and poorly adjusted for different screen sizes, and to resolve the "blank page" appearing after the intro.
+
+## Proposed Changes
+
+### [Onboarding UI]
+
+#### [MODIFY] [first-launch.tsx](file:///d:/rork-calmcoach/rork-calmcoach/app/first-launch.tsx)
+- Wrap the `choice` screen content in a `ScrollView` to ensure it's scrollable on smaller screens.
+- Add `ScrollView` to `name-collection` state to prevent keyboard overlap and ensure all content is accessible.
+- Adjust `choiceContent` and `faceContainer` styles (padding, margin, sizing) for a more robust layout.
+- Ensure `cardAnim` and `choiceAnim` have sensible initial values or trigger immediately to avoid "blank page" flickers.
+- Add a proper loading/initial state for the `chat` screen to prevent it from appearing blank while the first message is loading.
+
+## Verification Plan
+
+### Automated Tests
+- Use `browser_subagent` to:
+    1. Navigate to `/mazo-intro`.
+    2. Complete/skip the intro to arrive at `/first-launch`.
+    3. Verify that the "How would you like to start?" (choice) screen is visible and scrollable.
+    4. Verify that the layout remains adjusted on different window sizes (by resizing the browser).
+
+### Manual Verification
+1. Reset the app from Settings.
+2. Go through the intro flow.
+3. Confirm no blank screens appear between `/mazo-intro` and `/first-launch`.
+4. Ensure the coach selection page can be scrolled and all buttons are clickable.
+5. Proceed to "Browse Expert Coaches" and verify the name collection screen is also properly laid out.

@@ -1,0 +1,185 @@
+# Community Deep Review & Enhancement Plan
+
+## 📊 Current State Rating: 4/10
+
+| Category | Score | Notes |
+|:---------|:-----:|:------|
+| **API Design** | 3/10 | No pagination, no error boundaries, non-atomic updates |
+| **Storage Efficiency** | 5/10 | Full `system_prompt` stored; no compression |
+| **Moderation** | 0/10 | No reporting, no flagging, no content filtering |
+| **Caching** | 4/10 | React Query used but stale time too short |
+| **UX Polish** | 6/10 | Basic feed works; no skeleton, no empty state |
+| **Scalability** | 3/10 | Will break at 1000+ coaches |
+
+---
+
+## 🔴 Critical Issues
+
+### 1. Non-Atomic Download Increment (Race Condition)
+```typescript
+// CURRENT: Two separate calls = race condition
+const { data } = await supabase.from('coaches').select('downloads')...
+await supabase.from('coaches').update({ downloads: data.downloads + 1 })...
+```
+**Fix**: Use Supabase RPC with `increment_downloads(row_id uuid)` function.
+
+---
+
+### 2. No Pagination (Memory Bomb)
+```typescript
+// CURRENT: Fetches ALL coaches every time
+.select('*').order('created_at', { ascending: false })
+```
+**Fix**: Add `.range(offset, offset + limit)` with infinite scroll.
+
+---
+
+### 3. Full `system_prompt` in List Query (Bandwidth Waste)
+Each coach has ~500-2000 chars of prompt text. Fetching 100 coaches = 200KB of unnecessary data in list view.
+
+**Fix**: Create two queries:
+- `fetchFeedLight()`: Only `id, name, icon, color, downloads` (for list)
+- `fetchCoachDetails(id)`: Full coach with `system_prompt` (for import)
+
+---
+
+### 4. No Moderation System
+Zero protection against NSFW/spam content.
+
+**Fix**: Add `report_count` column. Auto-hide coaches with ≥3 reports.
+
+---
+
+### 5. Author Tracking Missing
+```typescript
+author_id: null, // <--- REMOVED: Schema doesn't have this column yet
+```
+**Fix**: Add `author_id` column + anonymous ID generation for non-authed users.
+
+---
+
+### 6. Infinite Retry Loop (Dangerous)
+```typescript
+if (data && data.length === 0) {
+    await CommunityService.seedDefaults();
+    return CommunityService.fetchFeed(filter); // ⚠️ INFINITE LOOP if seed fails
+}
+```
+**Fix**: Add `hasSeeded` flag or use a counter to prevent infinite recursion.
+
+---
+
+## 🟡 Medium Issues
+
+| Issue | Impact | Fix |
+|-------|--------|-----|
+| No skeleton loading | Poor UX | Add `<SkeletonLoader />` during fetch |
+| No empty state | Confusion | Show "Be the first to publish!" message |
+| No offline support | Crashes on no network | Add fallback cache |
+| No search/filter | Discoverability | Add search bar + category filters |
+| No "likes" system | Engagement | Future: Add like button + count |
+
+---
+
+## 🟢 What's Working Well
+
+- ✅ Supabase client correctly initialized
+- ✅ React Query integration for data fetching
+- ✅ Basic publish/fetch flow functional
+- ✅ Auto-seeding for empty databases
+- ✅ Download count display on cards
+
+---
+
+## 📐 Proposed Optimized Schema
+
+```sql
+-- coaches table (Optimized)
+create table public.coaches (
+  id uuid primary key default gen_random_uuid(),
+  name text not null,
+  role text default 'Community Coach',
+  description text,
+  specialty text,
+  tone text default 'calm',
+  icon text default '👤',
+  color text default '#6366F1',
+  system_prompt text not null,
+  author_id text, -- Anonymous ID or Auth user ID
+  downloads int default 0,
+  report_count int default 0,
+  is_featured bool default false,
+  is_hidden bool default false, -- Auto-hide if report_count >= 3
+  created_at timestamptz default now()
+);
+
+-- Indexes for performance
+create index idx_coaches_downloads on public.coaches(downloads desc);
+create index idx_coaches_created on public.coaches(created_at desc);
+create index idx_coaches_hidden on public.coaches(is_hidden) where is_hidden = false;
+
+-- Atomic increment function
+create or replace function increment_downloads(row_id uuid)
+returns void as $$
+  update public.coaches 
+  set downloads = downloads + 1
+  where id = row_id;
+$$ language sql;
+
+-- Report function
+create or replace function report_coach(row_id uuid)
+returns void as $$
+  update public.coaches 
+  set report_count = report_count + 1,
+      is_hidden = (report_count + 1 >= 3)
+  where id = row_id;
+$$ language sql;
+```
+
+---
+
+## 🔧 Implementation Checklist
+
+### Phase 1: Stability (Critical)
+- [ ] Fix infinite retry loop in [seedDefaults](file:///d:/rork-calmcoach/rork-calmcoach/services/community.ts#108-127)
+- [ ] Implement atomic [incrementDownload](file:///d:/rork-calmcoach/rork-calmcoach/services/community.ts#87-108) via RPC
+- [ ] Add `is_hidden` column + filter in queries
+
+### Phase 2: Performance
+- [ ] Split queries: `fetchFeedLight` vs `fetchCoachDetails`
+- [ ] Add pagination (20 coaches per page)
+- [ ] Increase React Query `staleTime` to 5 minutes
+
+### Phase 3: UX Polish
+- [ ] Add skeleton loader during fetch
+- [ ] Add empty state component
+- [ ] Add "Report Coach" action
+
+### Phase 4: Features
+- [ ] Add search/filter bar
+- [ ] Add "Popular" vs "Newest" tabs (working)
+- [ ] Add anonymous author ID generation
+
+---
+
+## 📦 Storage Optimization Summary
+
+| Optimization | Savings |
+|--------------|---------|
+| Remove `system_prompt` from list query | ~80% bandwidth |
+| Pagination (20 per page) | ~95% initial load |
+| Compression (gzip on Supabase) | ~60% overall |
+
+**Target**: First load under 50KB.
+
+---
+
+## ✅ User Review Required
+
+> [!IMPORTANT]
+> Please confirm if you want me to proceed with:
+> 1. **Phase 1 only** (Stability fixes)
+> 2. **Full implementation** (All 4 phases)
+> 3. **Custom selection** (Specify which items)
+
+Also confirm if you can run the SQL migrations in Supabase, or if I should adjust the code to work without schema changes.

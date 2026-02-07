@@ -1,0 +1,51 @@
+modules = ["nodejs-20", "bun-1.2"]
+[agent]
+expertMode = true
+
+[nix]
+channel = "stable-25_05"
+packages = ["watchman"]
+
+[[ports]]
+localPort = 5000
+externalPort = 80
+
+[[ports]]
+localPort = 5001
+externalPort = 3002
+
+[workflows]
+runButton = "Project"
+
+[[workflows.workflow]]
+name = "Project"
+mode = "parallel"
+author = "agent"
+
+[[workflows.workflow.tasks]]
+task = "workflow.run"
+args = "Start application"
+
+[[workflows.workflow]]
+name = "Start application"
+author = "agent"
+
+[workflows.workflow.metadata]
+outputType = "webview"
+
+[[workflows.workflow.tasks]]
+task = "shell.exec"
+args = "cd /home/runner/workspace && bunx expo start --web --port 5000 --clear"
+waitForPort = 5000
+
+[deployment]
+deploymentTarget = "static"
+build = ["bash", "-c", "bunx expo export --platform web"]
+publicDir = "dist"
+
+[userenv]
+
+[userenv.shared]
+EXPO_PUBLIC_REVENUECAT_TEST_API_KEY = "test_QdNAqqXokfziOohUIZcCjsyUnoK"
+EXPO_PUBLIC_REVENUECAT_ANDROID_API_KEY = "goog_yaOtScKNrPuMdCQfTRevAVZOgly"
+EXPO_PUBLIC_REVENUECAT_IOS_API_KEY = "appl_xMdzFFKoxuWgrwXQCxrFKkCAcmG"

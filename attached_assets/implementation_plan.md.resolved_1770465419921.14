@@ -1,0 +1,191 @@
+# Implementation Plan: Path to 100/100
+
+> **Goal**: Elevate CalmCoach to a perfect score across all 5 judging criteria before submission.  
+> **Timeline**: ~10 hours of focused work
+
+---
+
+## 📊 Updated Score Gap Analysis
+
+| Criterion | Current | Target | Gap |
+|---|---|---|---|
+| Audience Fit (30%) | 27 | **30** | +3 |
+| User Experience (25%) | 21 | **25** | +4 |
+| Monetization (20%) | 17 | **20** | +3 |
+| Innovation (15%) | 12 | **15** | +3 |
+| Technical Quality (10%) | 7 | **10** | +3 |
+| **TOTAL** | **84** | **100** | +16 |
+
+---
+
+## 🎯 Phase 1: Audience Fit (30/30)
+
+### 1.1 Make Life Atlas Interactive [+2 points]
+Simon's audience loves **systems thinking**. The Atlas should be *usable*, not just visual.
+
+- [ ] Tap a Goal node → Open edit modal
+- [ ] Tap a Task node → Mark complete / delete
+- [ ] Add "Add Goal" floating button in Atlas view
+- [ ] Show empty state: "Your system is empty. Start with a value."
+
+**Files**: [components/LifeAtlas.tsx](file:///d:/rork-calmcoach/rork-calmcoach/components/LifeAtlas.tsx), `app/(tabs)/system/index.tsx`
+
+---
+
+### 1.2 Proactive Daily Briefing [+1 point]
+Simon's philosophy: "Right guidance at the right moment."
+
+- [ ] Add morning `LocalNotification` with focus summary
+- [ ] "Your energy is at 80%. Today's focus: [X]. One micro-step: [Y]."
+- [ ] Pro-only feature
+
+**Files**: `services/notifications.ts` (NEW), [app/_layout.tsx](file:///d:/rork-calmcoach/rork-calmcoach/app/_layout.tsx)
+
+---
+
+## 🎨 Phase 2: User Experience (25/25)
+
+### 2.1 Dark Mode Toggle [+2 points]
+Users should control their experience.
+
+- [ ] Add toggle in Settings screen
+- [ ] Persist preference in AsyncStorage
+- [ ] Apply to all screens via ThemeProvider
+
+**Files**: `app/(tabs)/settings/index.tsx`, `providers/ThemeProvider.tsx`
+
+---
+
+### 2.2 Simplify System Tab [+1 point]
+Remove visual clutter.
+
+- [ ] Collapse "Actions Available" into a single pill
+- [ ] Move Life Atlas above the fold
+- [ ] Add subtle section dividers
+
+**Files**: `app/(tabs)/system/index.tsx`
+
+---
+
+### 2.3 Onboarding Polish [+1 point]
+Make first impression *exceptional*.
+
+- [ ] Add subtle page indicator dots
+- [ ] Ensure voice button has clear affordance
+- [ ] Add "Skip" option for power users
+
+**Files**: [app/first-launch.tsx](file:///d:/rork-calmcoach/rork-calmcoach/app/first-launch.tsx), [app/mazo-intro.tsx](file:///d:/rork-calmcoach/rork-calmcoach/app/mazo-intro.tsx)
+
+---
+
+## 💰 Phase 3: Monetization (20/20)
+
+### 3.1 Add 7-Day Free Trial [+2 points]
+Simon's audience values "try before buy."
+
+- [ ] Configure trial in RevenueCat dashboard
+- [ ] Update paywall UI to show trial badge
+- [ ] Add "Start Free Trial" CTA
+
+**Files**: [app/paywall.tsx](file:///d:/rork-calmcoach/rork-calmcoach/app/paywall.tsx), RevenueCat Dashboard
+
+---
+
+### 3.2 Premium Feature Badge [+1 point]
+Clearly show Pro value throughout the app.
+
+- [ ] Add ✨ indicator on Pro coaches in Coaches tab
+- [ ] Add "Pro" pill on locked features in System tab
+- [ ] Subtle, not spammy
+
+**Files**: `app/(tabs)/coaches/index.tsx`, `app/(tabs)/system/index.tsx`
+
+---
+
+## 🚀 Phase 4: Innovation (15/15)
+
+### 4.1 Zen Mode UI [+2 points]
+When user is overwhelmed, simplify *everything*.
+
+- [ ] Create `ZenModeOverlay` component
+- [ ] Show only: breathing exercise + one micro-task
+- [ ] Triggered via `manageOverload` tool (already done)
+- [ ] "Exit Zen Mode" button
+
+**Files**: `components/ZenModeOverlay.tsx` (NEW), `app/(tabs)/system/index.tsx`
+
+---
+
+### 4.2 Proactive Push Notifications [+1 point]
+AI sends insights *before* user asks.
+
+- [ ] "You haven't checked in today. Energy usually drops by now. Quick check-in?"
+- [ ] Trigger based on time + last interaction
+
+**Files**: `services/notifications.ts` (NEW), [providers/AppProvider.tsx](file:///d:/rork-calmcoach/rork-calmcoach/providers/AppProvider.tsx)
+
+---
+
+## 🔧 Phase 5: Technical Quality (10/10)
+
+### 5.1 Code Cleanup [+1 point]
+- [ ] Remove all `console.log` statements
+- [ ] Split [AppProvider.tsx](file:///d:/rork-calmcoach/rork-calmcoach/providers/AppProvider.tsx) into smaller hooks
+- [ ] Add JSDoc comments to exported functions
+
+**Files**: All service files
+
+---
+
+### 5.2 Add Basic E2E Test [+1 point]
+- [ ] Install Detox or Maestro
+- [ ] Write one test: "User can complete onboarding and send a message"
+- [ ] Document in README
+
+**Files**: `e2e/` (NEW), [package.json](file:///d:/rork-calmcoach/rork-calmcoach/package.json)
+
+---
+
+### 5.3 Build Verification [+1 point]
+- [ ] Run `npx tsc --noEmit` → 0 errors ✅ (already done)
+- [ ] Run `npx expo prebuild` → No warnings
+- [ ] Test on iOS Simulator + Android Emulator
+
+---
+
+## 📋 Priority Order (by Impact)
+
+| Order | Task | Points | Effort |
+|---|---|---|---|
+| 1 | Dark Mode Toggle | +2 | Low |
+| 2 | Interactive Life Atlas | +2 | Medium |
+| 3 | Zen Mode UI | +2 | Medium |
+| 4 | 7-Day Free Trial | +2 | Low |
+| 5 | Onboarding Polish | +1 | Low |
+| 6 | Proactive Notifications | +2 | Medium |
+| 7 | Simplify System Tab | +1 | Low |
+| 8 | Premium Feature Badges | +1 | Low |
+| 9 | Code Cleanup | +1 | Low |
+| 10 | E2E Test | +1 | Medium |
+| 11 | Daily Briefing | +1 | Low |
+
+---
+
+## ✅ Verification Checklist
+
+Before submission:
+- [ ] All 5 judging criteria at 100%
+- [ ] Demo video recorded (2-3 min)
+- [ ] Written proposal complete
+- [ ] TestFlight link ready
+- [ ] RevenueCat integration documented
+
+---
+
+## User Review Required
+
+> [!IMPORTANT]
+> Before I begin implementation, please confirm:
+> 1. **Priority order** – Should I start with Dark Mode + Interactive Atlas, or adjust?
+> 2. **Trial period** – Is 7 days the right length, or prefer 3/14?
+> 3. **Push notifications** – Do you want this for MVP or skip for now?

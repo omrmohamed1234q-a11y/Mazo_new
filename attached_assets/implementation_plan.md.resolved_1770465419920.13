@@ -1,0 +1,56 @@
+# Implementation Plan: Champion Phase 1 (Energy & Atlas)
+
+This phase focuses on transforming CalmCoach from a passive assistant into a proactive "Life Operating System" by tracking user energy and visualizing the connections between their values and tasks.
+
+## Technical Goals
+- **Core Preservation**: All new features are additive modules.
+- **Zero-Lag Performance**: Use memoization and lightweight SVG/Canvas for visualizations.
+- **Systematic Proactivity**: AI tools that can interact with the new "Energy" state.
+
+## Proposed Changes
+
+---
+
+### [Component] Data & State Extensions
+
+#### [MODIFY] [types/index.ts](file:///d:/rork-calmcoach/rork-calmcoach/types/index.ts)
+- Add `dailyEnergy?: number` (0-100) to [UserContext](file:///d:/rork-calmcoach/rork-calmcoach/types/index.ts#39-48).
+- Add `isOverwhelmed?: boolean` to [AppState](file:///d:/rork-calmcoach/rork-calmcoach/types/index.ts#237-254) (for Zen Mode trigger).
+- Add `energyLastUpdated?: number` to [UserContext](file:///d:/rork-calmcoach/rork-calmcoach/types/index.ts#39-48).
+
+#### [MODIFY] [AppProvider.tsx](file:///d:/rork-calmcoach/rork-calmcoach/providers/AppProvider.tsx)
+- Add `updateEnergyLevel` and `setOverwhelmed` actions.
+
+---
+
+### [Component] Energy-Centric Intelligence
+
+#### [NEW] [EnergyMeter.tsx](file:///d:/rork-calmcoach/rork-calmcoach/components/EnergyMeter.tsx)
+- A premium, animated vertical or circular meter for the System tab.
+- Allows users to manualy override their energy if the AI gets it wrong.
+
+#### [MODIFY] [services/actions.ts](file:///d:/rork-calmcoach/rork-calmcoach/services/actions.ts)
+- Add `updateEnergy` tool: Allows Mazo to set the user's energy based on chat.
+- Add `checkEnergy` tool: Allows Mazo to read the energy level before suggesting tasks.
+
+---
+
+### [Component] Interactive Life Atlas
+
+#### [NEW] [LifeAtlas.tsx](file:///d:/rork-calmcoach/rork-calmcoach/components/LifeAtlas.tsx)
+- A high-performance SVG-based "Converse Map."
+- Nodes: Values (Roots) → Goals (Trunk) → Tasks/Habits (Branches).
+- Integration: Placed in the **System Tab** as the primary visualization.
+
+---
+
+## Verification Plan
+
+### Automated Tests
+- N/A
+
+### Manual Verification
+1. **Energy Flow**: Chat with Mazo about being tired. Verify the Energy Meter drops in the System tab.
+2. **Task Adaptation**: Ask to "plan my day." Verify Mazo suggests lighter tasks if energy is low.
+3. **Atlas Visualization**: Verify that adding a new Goal in chat immediately appears as a node in the Life Atlas.
+4. **Performance Check**: Verify no frame drops in Chat while Atlas is rendering in the background tab.

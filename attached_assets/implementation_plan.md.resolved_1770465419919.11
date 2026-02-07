@@ -1,0 +1,45 @@
+# Performance Optimization & Health Plan
+
+The user is experiencing performance lag and seeing deprecation warnings in the logs. This plan addresses both by virtualizing heavy lists and cleaning up legacy style props.
+
+## User Review Required
+
+> [!IMPORTANT]
+> I will be installing `@shopify/flash-list` to replace standard `ScrollView` and `FlatList` in high-traffic screens like Chat. This is a battle-tested library for high-performance lists in React Native.
+
+## Proposed Changes
+
+### Dependencies
+- [NEW] Install `@shopify/flash-list`
+
+### Performance Optimizations (UI)
+#### [MODIFY] [ChatScreen](file:///d:/rork-calmcoach/rork-calmcoach/app/(tabs)/chat/index.tsx)
+- Replace `ScrollView` with `FlashList` for the message list.
+- Implement `estimatedItemSize` for smooth scrolling.
+- Use `memo` on the list container if necessary.
+
+#### [MODIFY] [MessageBubble](file:///d:/rork-calmcoach/rork-calmcoach/components/MessageBubble.tsx)
+- Wrap in `React.memo` to prevent re-renders of the entire history when the AI is streaming a new message.
+
+---
+
+### Logic Optimizations
+#### [MODIFY] [AppProvider](file:///d:/rork-calmcoach/rork-calmcoach/providers/AppProvider.tsx)
+- Audit `JSON.stringify` overhead in the persistence loop.
+- Use `useMemo` for derived states that are passed down.
+
+---
+
+### Warning Cleanup
+#### [MODIFY] Multiple Files (Styles)
+- Replace `shadow*` and `textShadow*` props with a cross-platform helper or standard `boxShadow` for web where the warning appears.
+
+## Verification Plan
+
+### Automated Tests
+- Run `npm run start` and verify that the "shadow*" warnings are gone.
+- Check bundle size impact.
+
+### Manual Verification
+- Scroll through a long conversation (50+ messages) to check for FPS drops.
+- Verify that streaming messages don't cause stuttering in the UI.

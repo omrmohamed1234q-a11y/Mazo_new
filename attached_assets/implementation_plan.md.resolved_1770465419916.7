@@ -1,0 +1,35 @@
+# Enhancement Plan: Adaptive Intelligence (Dynamic Discovery)
+
+Addressing feedback that onboarding questions feel "fixed" and the AI doesn't seem to adapt to the answers. This plan transforms the static experience into a dynamic conversation-to-system loop.
+
+## User Review Required
+
+> [!IMPORTANT]
+> **Dynamic Discovery**: The AI will now have the power to "Pause" a conversation and trigger a custom question session if it needs more specific data to help you.
+
+## Proposed Changes
+
+### [Core Intelligence Upgrades]
+
+#### [MODIFY] [services/actions.ts](file:///d:/rork-calmcoach/rork-calmcoach/services/actions.ts)
+- **New Tool: `triggerSelfDiscovery`**: Allows the AI to generate a set of customized questions (with options) to send to the UI.
+- **New Tool: `updateWorkingPrinciples`**: Allows the AI to explicitly save "Non-Negotiable" working styles to the user's profile.
+
+#### [MODIFY] [app/(tabs)/chat/index.tsx](file:///d:/rork-calmcoach/rork-calmcoach/app/(tabs)/chat/index.tsx)
+- **Reinforced Context Injection**: Update `buildSystemContext` to inject preferences with high priority instructions (e.g., "NEVER suggest tasks over 30 mins because the user prefers short bursts").
+- **Dynamic Prompting**: If the conversation is new, the AI is instructed to use `triggerSelfDiscovery` if it feels the user's needs are unclear.
+
+### [UI/UX Polishing]
+
+#### [MODIFY] [components/QuestionsMode.tsx](file:///d:/rork-calmcoach/rork-calmcoach/components/QuestionsMode.tsx)
+- Ensure the UI handles dynamic question counts and any category of data gracefully.
+
+## Verification Plan
+
+### Automated Tests
+- Verify the AI uses the `triggerSelfDiscovery` tool when instructed to "onboard" the user.
+- Check that [Preferences](file:///d:/rork-calmcoach/rork-calmcoach/types/index.ts#283-287) are correctly formatted and visible in the AI's internal system prompt.
+
+### Manual Verification
+- Answer a question (e.g., "Prefer short bursts") and then ask the AI to "plan a 4 hour study block".
+- Outcome: AI should correctly break the block into segments with breaks, citing your preference.

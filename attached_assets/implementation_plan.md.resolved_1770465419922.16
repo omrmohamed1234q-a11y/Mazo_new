@@ -1,0 +1,103 @@
+# System Page Redesign: Competition-Crushing Implementation Plan
+
+## Goal
+Transform the System page from a **68/100** dashboard into a **92/100** immersive "Neural Control Center" that makes Mazō undeniably premium.
+
+---
+
+## Proposed Changes
+
+### Phase 1: Hero Zone Overhaul (High Impact)
+
+#### [MODIFY] [MazoCore.tsx](file:///d:/rork-calmcoach/rork-calmcoach/components/MazoCore.tsx)
+- Increase core size from 220px to 280px
+- Add floating particle effects around the orbital rings
+- Implement context-aware status messages (morning greeting, evening wind-down)
+- Add glow effect that intensifies based on energy level
+- Make the face expressions dynamic (happy when high energy, calm when low)
+
+---
+
+### Phase 2: Stat Cards → Neural Metrics (High Impact)
+
+#### [MODIFY] [system/index.tsx](file:///d:/rork-calmcoach/rork-calmcoach/app/(tabs)/system/index.tsx)
+- Replace static stat cards with animated `NeuralMetricCard` component
+- Add animated number counters (count up on load)
+- Implement gradient backgrounds that shift with time
+- Add touch-to-expand interaction for detailed breakdowns
+- Apply 3D perspective transforms for depth
+
+---
+
+### Phase 3: Quick Actions Bar (Medium Impact)
+
+#### [MODIFY] [system/index.tsx](file:///d:/rork-calmcoach/rork-calmcoach/app/(tabs)/system/index.tsx)
+- Add horizontal scrollable quick action pills below hero
+- Actions: "Check In", "New Goal", "Reflect", "Zen Mode"
+- Premium glass-morphic styling with blur
+- Haptic feedback on tap
+
+---
+
+### Phase 4: Context-Aware Header (Low Effort, High Value)
+
+#### [MODIFY] [system/index.tsx](file:///d:/rork-calmcoach/rork-calmcoach/app/(tabs)/system/index.tsx)
+- Time-based greeting messages:
+  - Morning: "Rise and optimize, [Name]"
+  - Afternoon: "Neural processes at peak capacity"
+  - Evening: "Winding down. Review your day."
+- Dynamic status based on user activity
+
+---
+
+### Phase 5: Empty State Magic (Medium Impact)
+
+#### [MODIFY] [system/index.tsx](file:///d:/rork-calmcoach/rork-calmcoach/app/(tabs)/system/index.tsx)
+- Replace static empty state with animated onboarding
+- Add typing effect for "Building your neural network..."
+- Animated connection lines drawing themselves
+- Compelling first-time user experience
+
+---
+
+## Files Changed Summary
+
+| File | Type | Changes |
+|------|------|---------|
+| [MazoCore.tsx](file:///d:/rork-calmcoach/rork-calmcoach/components/MazoCore.tsx) | MODIFY | Larger core, particles, dynamic expressions |
+| [system/index.tsx](file:///d:/rork-calmcoach/rork-calmcoach/app/%28tabs%29/system/index.tsx) | MODIFY | Neural metrics, quick actions, context messages |
+
+---
+
+## Verification Plan
+
+### Visual Verification (Browser)
+1. Start dev server: `npm start --web` in `d:\rork-calmcoach\rork-calmcoach`
+2. Navigate to `http://localhost:8081/system`
+3. Verify:
+   - MazoCore is larger and has ambient glow
+   - Stat cards have animated gradients and depth
+   - Quick actions bar is visible and functional
+   - Context-aware greeting matches time of day
+   - Empty state shows animation if no data
+
+### Manual Testing Checklist
+- [ ] Morning greeting appears before 12 PM
+- [ ] Afternoon greeting appears 12 PM - 6 PM
+- [ ] Evening greeting appears after 6 PM
+- [ ] Quick action buttons navigate correctly
+- [ ] Stat card tap expands with details
+- [ ] Animations are smooth (no jank)
+- [ ] Dark mode colors are correct
+
+### Regression Check
+- [ ] Existing functionality (LifeAtlas, Zen Mode) still works
+- [ ] Pull-to-refresh still regenerates plans
+- [ ] Navigation to chat tab works
+
+---
+
+## Risk Mitigation
+- **Performance**: Use `useNativeDriver: true` for all animations
+- **Bundle Size**: Keep particle count low (max 10)
+- **Accessibility**: Maintain semantic labels and contrast ratios
